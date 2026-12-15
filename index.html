@@ -2113,8 +2113,8 @@ route();
  const add=inp=>{if(inp.dataset.mic||inp.readOnly||inp.type==='number'||inp.type==='hidden')return;inp.dataset.mic='1';
   const b=document.createElement('button');b.type='button';b.className='btn small micbtn';b.title='Inspreken';b.textContent='🎤';
   b.onclick=ev=>{ev.preventDefault();ev.stopPropagation();if(bad){alertMic(bad);return}if(b.rec){b.rec.stop();return}
-   const r=new SR();r.lang='nl-NL';r.interimResults=true;r.maxAlternatives=1;b.rec=r;b.classList.add('on');const start=inp.value?inp.value+' ':'';
-   r.onresult=e=>{let t='';for(const x of e.results)t+=x[0].transcript;inp.value=start+fixNums(t);inp.dispatchEvent(new Event('input',{bubbles:true}))};
+   const r=new SR();r.lang='nl-NL';r.interimResults=true;r.maxAlternatives=5;b.rec=r;b.classList.add('on');const start=inp.value?inp.value+' ':'';
+   r.onresult=e=>{let t='';for(const x of e.results)t+=bestAlt(x);inp.value=start+fixNums(fixWords(t));inp.dispatchEvent(new Event('input',{bubbles:true}))};
    r.onerror=e=>{b.classList.remove('on');b.rec=null;alertMic(e.error)};
    r.onend=()=>{b.classList.remove('on');b.rec=null;inp.focus()};try{r.start()}catch(e){b.classList.remove('on');b.rec=null;alertMic('start')}};
   inp.insertAdjacentElement('afterend',b)};
@@ -2125,6 +2125,16 @@ route();
     for(const L of [1,2]){if(rest.length<L)break;const p=rest.slice(0,L);if(L===2&&p[0]==='0')continue;const n=+p;if(n>36)continue;acc.push(n);seg(rest.slice(L),acc);acc.pop()}};seg(tok,[]);
    const isBet=a=>new Set(a).size===a.length&&typeof BETS!=='undefined'&&BETS.some(b=>b.nums.length===a.length&&a.every(n=>b.nums.includes(n)));
    const good=res.filter(isBet).sort((x,y)=>x.length-y.length);return good.length?good[0].join('/'):tok})};
+ // croupierwoorden die de spraakherkenning vaak verkeerd verstaat
+ const WORDS=[[/\b(oor|or|orf|ore)\s*(veel|fel|fe|vel|feel)\s*(eens|ens|lijns|lens|lins|lang|en)\b/gi,'orphelins'],[/\borf[ea]l(ijn|ein|ine|in)s?\b/gi,'orphelins'],[/\borpheline?s?\b/gi,'orphelins'],[/\boffelijns?\b/gi,'orphelins'],
+  [/\b(zero|nul)[\s-]*(spel|speel|spell)\b/gi,'zero-spel'],[/\bburen\s*print\b/gi,'burenprint'],[/\bbuurman\s*print\b/gi,'burenprint'],[/\bdoll(ie|y|i)\b/gi,'dolly'],
+  [/\bmank\b/gi,'manque'],[/\bman ?ke\b/gi,'manque'],[/\bpasse?\b/gi,'passe'],[/\b(a|à|ah|aa)\s+(vijf|5)\b/gi,'à 5'],[/\bvoor vijf\b/gi,'à 5'],
+  [/\bklein[e]? serie\b/gi,'kleine serie'],[/\bgrote serie\b/gi,'grote serie'],[/\bdubbel\b/gi,'dubbel'],[/\bvoisins?\b/gi,'voisins'],
+  [/\b(stuk ?je|stukjes)\b/gi,m=>m.replace(/\s/g,'')],[/\bgeduld\b/gi,'geduld'],[/\balstublieft\b/gi,'alstublieft'],[/\bals ?tu ?blieft\b/gi,'alstublieft'],[/\balsjeblieft\b/gi,'alstublieft']];
+ const fixWords=t=>{WORDS.forEach(([re,v])=>{t=t.replace(re,v)});return t};
+ // kies uit de alternatieven het antwoord met de meeste croupiertermen
+ const TERMS=/orphelin|serie|buren|burenprint|zero|dolly|manque|passe|wisselen|betaald|inzet|geduld|stukje|split|corner|street|alstublieft|niets|dozijn|kolom|\d/gi;
+ const bestAlt=res=>{let best=res[0].transcript,sc=-1;for(let i=0;i<res.length;i++){const t=fixWords(res[i].transcript);const n=(t.match(TERMS)||[]).length+(i===0?0.5:0);if(n>sc){sc=n;best=res[i].transcript}}return best};
  const MSG={'app':'Inspreken werkt niet in de browser van de Claude-app. Open croupier-training.onrender.com in Google Chrome of Microsoft Edge.','iframe':'Inspreken werkt niet in deze ingesloten weergave (bijv. binnen Claude). Open croupier-training.onrender.com in Google Chrome of Microsoft Edge.','not-allowed':'De microfoon mag hier niet gebruikt worden. Klik op het slotje links van het webadres en zet Microfoon op Toestaan. In de oefensite binnen Claude kan dit niet: gebruik croupier-training.onrender.com.','service-not-allowed':'Deze browser heeft geen spraakherkenning. Gebruik Google Chrome of Microsoft Edge (niet de browser in de Claude-app, Brave of Opera).','network':'Deze browser kan de spraakherkenning niet bereiken. Gebruik Google Chrome of Microsoft Edge met internet (de browser in de Claude-app werkt hiervoor niet).','audio-capture':'Er is geen microfoon gevonden. Controleer of je microfoon is aangesloten en in Windows als standaard is ingesteld.','no-speech':'Ik hoorde niets. Klik op 🎤 en spreek direct daarna.','aborted':null};
  const alertMic=code=>{const t=code in MSG?MSG[code]:'Inspreken lukt niet ('+code+'). Probeer Google Chrome of Microsoft Edge.';if(!t)return;document.querySelectorAll('.micwarn').forEach(x=>x.remove());const d=document.createElement('div');d.className='micwarn';d.textContent='🎤 '+t;document.body.appendChild(d);setTimeout(()=>d.remove(),8000)};
  const scan=()=>document.querySelectorAll('#main input[type=text],#main input:not([type])').forEach(add);
