@@ -109,6 +109,7 @@ td .say{margin:0 0 0 6px}
 .micbtn{padding:4px 8px!important;font-size:15px!important}.micbtn.on{background:#b3261e!important;color:#fff!important;animation:micp 1s infinite}@keyframes micp{50%{opacity:.6}}.micwarn{position:fixed;left:50%;bottom:20px;transform:translateX(-50%);background:#2a2410;border:1px solid var(--gold);color:var(--gold2);padding:10px 14px;border-radius:10px;z-index:99;max-width:90%}
 @media (max-width:700px){.washbox{position:fixed;top:auto;bottom:8px;right:8px;max-width:none;z-index:30}.washbox .hands{flex-direction:row}}
 @media (min-width:701px){.simcard{display:grid;grid-template-columns:minmax(0,1fr) auto;column-gap:6px}.simcard>*:not(.washbox){grid-column:1}.simcard>.washbox{grid-column:2;grid-row:1 / span 30}.simcard.cl{grid-template-columns:auto minmax(0,1fr)}.simcard.cl>*:not(.washbox){grid-column:2}.simcard.cl>.washbox{grid-column:1}}
+.srbox{display:flex;flex-direction:column;gap:6px;margin-top:8px}.srrow{display:flex;align-items:center;gap:8px;background:#0e1612;border:1px solid #2c4a3a;border-radius:10px;padding:6px 10px;cursor:pointer}
 .payrack{margin:10px auto 0;max-width:360px;background:#0e1612;border:1px solid var(--gold);border-radius:12px;padding:10px;text-align:center}.pr-h{font-size:14px}.pr-pile{display:flex;gap:10px;align-items:center;justify-content:center;margin-top:6px}.pr-n{font:600 30px Georgia,serif;color:var(--gold2);min-width:50px}
 .simov{position:fixed;inset:0;background:rgba(0,0,0,.72);z-index:50;display:flex;align-items:center;justify-content:center;padding:12px}
 .simovin{background:var(--panel);border:1px solid var(--gold);border-radius:16px;padding:16px;width:min(440px,100%);max-height:100vh;overflow:auto;text-align:center}.simovin .fb{text-align:left}
@@ -1213,19 +1214,35 @@ M({id:'buren',title:'Burenprint',ch:'',
  settings(st,onChange){const op=bpUnlocked(),learned=WHEEL.filter(n=>bpStat(n).streak>=BP_MASTER).length;
   return{html:`<div class="row"><label>Leren <select data-k="wijze"><option value="stap">Stap voor stap (eerst 5 nummers, dan steeds 5 erbij)</option><option value="alles">Alle nummers door elkaar</option></select></label>
   <label>Hulp op de print <select data-k="hulp"><option value="geen">Geen hulp (helemaal blind)</option><option value="ankers">Alleen herkenningspunten (0, 00, 10, 23, 8, 3, 26)</option><option value="geleerd">Geleerde nummers tonen</option></select></label>
-  <label>Vragen <select data-k="soort"><option value="mix">Plaatsen + buren door elkaar</option><option value="plaats">Alleen chip plaatsen</option><option value="buur">Alleen buren noemen</option><option value="nb">Nummer met 1–4 buren (annonce)</option><option value="alles3">Alles door elkaar</option></select></label></div>
+  <label>Vragen <select data-k="soort"><option value="mix">Plaatsen + buren door elkaar</option><option value="plaats">Alleen chip plaatsen</option><option value="buur">Alleen buren noemen</option><option value="nb">Nummer met 1–4 buren (annonce)</option><option value="sr">Series: in welke serie valt het nummer?</option><option value="alles3">Alles door elkaar</option></select></label></div>
   <div class="lprog"><div class="lprog-h"><b>Voortgang</b><span>${learned} van ${WHEEL.length} geleerd · ${op.length} vrijgespeeld</span></div><div class="bar" style="width:100%"><i style="width:${learned/WHEEL.length*100}%;background:var(--ok)"></i></div></div>
   <p class="note" style="margin-top:8px">Je begint met de eerste ${BP_STEP} nummers vanaf de 0. Een nummer is geleerd als je het ${BP_MASTER}× achter elkaar goed hebt; dan komen er automatisch ${BP_STEP} buren bij. Zo bouw je de print stukje voor stukje op.</p>`,
   bind(el){bindSettings(el,st,()=>onChange(true,true))}}},
  gen(st){st=st||this.defaults;const pool=st.wijze==='alles'?WHEEL:bpUnlocked();
   const w=pool.map(n=>{const x=bpStat(n);return x.n===0?6:x.streak>=BP_MASTER?1:4});let r=Math.random()*w.reduce((a,b)=>a+b,0),n=pool[0];for(let i=0;i<pool.length;i++){r-=w[i];if(r<=0){n=pool[i];break}}
-  const soort=st.soort==='mix'?(Math.random()<.65?'plaats':'buur'):st.soort==='alles3'?pick(['plaats','buur','nb','nb']):(st.soort||'plaats');
+  const soort=st.soort==='mix'?(Math.random()<.65?'plaats':'buur'):st.soort==='alles3'?pick(['plaats','buur','nb','nb','sr','sr']):(st.soort||'plaats');
+  if(soort==='sr'){n=pick(WHEEL);return{n,soort}}
   if(soort==='nb'){n=pick(WHEEL);const k=pick([1,2,2,2,3,4]);const nm=['','één','twee','drie','vier'][k];const f=pick(['met','met','kort','gesproken']);return{n,soort,k,f,nm}}return{n,soort}},
  build(s,area,ctx){const st=ctx.settings||this.defaults;const [L,R]=bpNb(s.n);
   const show=ctx.exam||st.hulp==='geen'?[]:st.hulp==='ankers'?BP_ANCHORS.filter(x=>x!==s.n):WHEEL.filter(x=>x!==s.n&&bpStat(x).streak>=BP_MASTER);
   const nb=`${lab(s.n)} ligt tussen <b>${lab(L)}</b> en <b>${lab(R)}</b>.`;const stat=bpStat(s.n);let done=false;
   const count=ok=>{if(done||ctx.retry||ctx.exam)return;done=true;stat.n++;if(ok){stat.c++;stat.streak=Math.min(BP_MASTER,stat.streak+1)}else stat.streak=Math.max(0,Math.min(BP_MASTER,stat.streak)-1);save()};
   const isNew=stat.n===0&&!ctx.exam&&st.wijze!=='alles';
+  if(s.soort==='sr'){const ORD=['zero','grote','orph','kleine'];const nm=k=>SERIES[k].name;
+   const hit={};ORD.forEach(k=>{const L=SERIES[k].list.filter(x=>serBet(x).nums.includes(s.n));if(L.length)hit[k]=L});
+   const nz=t=>t.split('/').map(x=>x.trim()).filter(Boolean).map(x=>x==='00'?'00':String(+x)).sort((a,b)=>(a==='00'?-1:+a)-(b==='00'?-1:+b)).join('/');
+   area.innerHTML=`<p class="q">Het nummer valt</p><div class="qbig">${lab(s.n)}</div><p class="lead">Vink aan in welke serie(s) dit nummer ligt en typ per serie de winnende kans(en), bijv. <i>0/2/3</i>. Valt het in geen enkele serie, vink dan <b>Geen serie</b> aan.</p>
+    <div class="srbox">${ORD.map(k=>`<label class="srrow"><input type="checkbox" data-sr="${k}"> <b style="min-width:110px;display:inline-block">${nm(k)}</b><input type="text" data-sri="${k}" placeholder="winkans(en)" style="flex:1;display:none" autocomplete="off"></label>`).join('')}<label class="srrow"><input type="checkbox" data-sr="geen"> <b>Geen serie</b></label></div>`;
+   $$('[data-sr]',area).forEach(c=>c.onchange=()=>{const i=$(`[data-sri="${c.dataset.sr}"]`,area);if(i){i.style.display=c.checked?'':'none';if(c.checked)i.focus()}if(c.dataset.sr==='geen'&&c.checked)$$('[data-sr]',area).forEach(x=>{if(x!==c){x.checked=false;const j=$(`[data-sri="${x.dataset.sr}"]`,area);if(j)j.style.display='none'}});if(c.dataset.sr!=='geen'&&c.checked)$('[data-sr="geen"]',area).checked=false});
+   const p=`In welke serie(s) valt ${lab(s.n)} en welke winkansen?`;
+   return{focus:()=>$('[data-sr]',area).focus(),check:()=>{const sel=ORD.filter(k=>$(`[data-sr="${k}"]`,area).checked),geen=$('[data-sr="geen"]',area).checked;
+     const want=Object.keys(hit);let ok=want.length?(!geen&&sel.length===want.length&&want.every(k=>sel.includes(k))):(geen&&!sel.length);const rows=[];
+     sel.forEach(k=>{const typed=($(`[data-sri="${k}"]`,area).value||'').split(/[,;]+|\s+en\s+|\s+/).map(x=>x.trim()).filter(Boolean).map(nz);const exp=(hit[k]||[]).map(nz);
+      const good=exp.length&&typed.length===exp.length&&exp.every(x=>typed.includes(x));if(!good)ok=false;$(`[data-sri="${k}"]`,area).style.borderColor=good?'#3fbf6f':'#e0645c'});
+     $$('[data-sr],[data-sri]',area).forEach(x=>x.disabled=true);
+     const corr=want.length?want.map(k=>`${nm(k)}: <b>${hit[k].join(', ')}</b>`).join('<br>'):'<b>Geen serie</b>';
+     return{ok,prompt:p,user:geen?'geen serie':sel.map(k=>`${nm(k)}: ${$(`[data-sri="${k}"]`,area).value||'–'}`).join(' · ')||'niets',correct:want.length?want.map(k=>`${nm(k)}: ${hit[k].join(', ')}`).join(' · '):'geen serie',
+      html:resBox(ok,`${lab(s.n)} valt in:<br>${corr}`)}}}}
   if(s.soort==='nb'){const i=WHEEL.indexOf(s.n),want=[];for(let d=-s.k;d<=s.k;d++)want.push(WHEEL[(i+d+WHEEL.length)%WHEEL.length]);
    const ann=s.f==='kort'?`${lab(s.n)}, ${s.k}-${s.k}`:s.f==='gesproken'?`"${lab(s.n)} ${s.nm}, ${s.nm}"`:s.k===2?`${lab(s.n)} buren`:`${lab(s.n)} met ${s.k} bu${s.k===1?'ur':'ren'}`;
    const p=`Annonce: ${ann}. Klik alle nummers aan en geef het aantal stukken.`;let sel=[],locked=false;
