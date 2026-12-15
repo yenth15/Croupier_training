@@ -1214,13 +1214,13 @@ M({id:'buren',title:'Burenprint',ch:'',
  settings(st,onChange){const op=bpUnlocked(),learned=WHEEL.filter(n=>bpStat(n).streak>=BP_MASTER).length;
   return{html:`<div class="row"><label>Leren <select data-k="wijze"><option value="stap">Stap voor stap (eerst 5 nummers, dan steeds 5 erbij)</option><option value="alles">Alle nummers door elkaar</option></select></label>
   <label>Hulp op de print <select data-k="hulp"><option value="geen">Geen hulp (helemaal blind)</option><option value="ankers">Alleen herkenningspunten (0, 00, 10, 23, 8, 3, 26)</option><option value="geleerd">Geleerde nummers tonen</option></select></label>
-  <label>Vragen <select data-k="soort"><option value="mix">Plaatsen + buren door elkaar</option><option value="plaats">Alleen chip plaatsen</option><option value="buur">Alleen buren noemen</option><option value="nb">Nummer met 1–4 buren (annonce)</option><option value="sr">Series: in welke serie valt het nummer?</option><option value="alles3">Alles door elkaar</option></select></label></div>
+  <label>Vragen <select data-k="soort"><option value="alles3">Buren en series door elkaar</option><option value="nb">Nummer met 1–4 buren (annonce)</option><option value="sr">Series: in welke serie valt het nummer?</option></select></label></div>
   <div class="lprog"><div class="lprog-h"><b>Voortgang</b><span>${learned} van ${WHEEL.length} geleerd · ${op.length} vrijgespeeld</span></div><div class="bar" style="width:100%"><i style="width:${learned/WHEEL.length*100}%;background:var(--ok)"></i></div></div>
   <p class="note" style="margin-top:8px">Je begint met de eerste ${BP_STEP} nummers vanaf de 0. Een nummer is geleerd als je het ${BP_MASTER}× achter elkaar goed hebt; dan komen er automatisch ${BP_STEP} buren bij. Zo bouw je de print stukje voor stukje op.</p>`,
   bind(el){bindSettings(el,st,()=>onChange(true,true))}}},
  gen(st){st=st||this.defaults;const pool=st.wijze==='alles'?WHEEL:bpUnlocked();
   const w=pool.map(n=>{const x=bpStat(n);return x.n===0?6:x.streak>=BP_MASTER?1:4});let r=Math.random()*w.reduce((a,b)=>a+b,0),n=pool[0];for(let i=0;i<pool.length;i++){r-=w[i];if(r<=0){n=pool[i];break}}
-  const soort=st.soort==='mix'?(Math.random()<.65?'plaats':'buur'):st.soort==='alles3'?pick(['plaats','buur','nb','nb','sr','sr']):(st.soort||'plaats');
+  const soort=['nb','sr'].includes(st.soort)?st.soort:pick(['nb','sr']); // blind leren van de burenprint is verwijderd
   if(soort==='sr'){n=pick(WHEEL);return{n,soort}}
   if(soort==='nb'){n=pick(WHEEL);const k=pick([1,2,2,2,3,4]);const nm=['','één','twee','drie','vier'][k];const f=pick(['met','met','kort','gesproken']);return{n,soort,k,f,nm}}return{n,soort}},
  build(s,area,ctx){const st=ctx.settings||this.defaults;const [L,R]=bpNb(s.n);
@@ -1472,7 +1472,7 @@ PAGES.inside=practicePage('inside','Bepaal welke kleur je eerst uitbetaalt en ho
 PAGES.picture=practicePage('picture','Kies hieronder welke set je oefent, en of je wilt herkennen of plaatsen.',[['toets','Oefentoets (3 min)',pbExam],['naslag','Naslagwerk',refPicture]]);
 PAGES.tafels=practicePage('tafels','Tafels van 5, 8, 11, 17 en 35: losse sommen (×1 t/m ×20), gecombineerde sommen zoals (4 × 17) + (2 × 35), en met kansnamen zoals 15 × Corner.');
 PAGES.talen=practicePage('talen','Leer de Franse en Duitse vaktermen stap voor stap: eerst 5 woorden, en steeds 5 nieuwe zodra je ze beheerst.',[['lijst','Woordenlijst',refTalen]]);
-PAGES.buren=practicePage('buren','Leer blind waar elk nummer op de burenprint ligt, en oefen nummers met 1 tot 4 buren.',[['naslag','Naslagwerk',refBuren]]);
+PAGES.buren=practicePage('buren','Oefen nummers met 1 tot 4 buren en in welke serie een nummer valt.',[['naslag','Naslagwerk',refBuren]]);
 // ---- Spelsimulatie (stap 1: tafel opbouwen)
 const SIM_SERIES={kleine:{name:'Kleine serie',zone:0,cost:7},orph:{name:'Orphelins',zone:1,cost:5},grote:{name:'Grote serie',zone:2,cost:9},zero:{name:'Zero-spel',zone:3,cost:4}};
 function cashRound(){for(;;){const ds=shuffle([5,10,20,50,100,200,500]).slice(0,rnd(1,2));const lim={5:30,10:24,20:28,50:12,100:9,200:4,500:1};
