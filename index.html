@@ -2145,7 +2145,7 @@ route();
  // vooraf nagaan of inspreken hier kan werken
  const ua=navigator.userAgent;let inFrame=false;try{inFrame=window.top!==window}catch(e){inFrame=true}
  const bad=!SR?'service-not-allowed':/Electron|Claude/i.test(ua)?'app':inFrame?'iframe':(navigator.brave||/OPR\//.test(ua))?'service-not-allowed':null;
- const add=inp=>{if(inp.dataset.mic||inp.readOnly||inp.disabled||inp.type==='hidden'||inp.closest('.settings-panel,select,.srbox,.nomic'))return;inp.dataset.mic='1';
+ const add=inp=>{if(inp.dataset.mic||inp.readOnly||inp.disabled||inp.type==='hidden'||inp.closest('.settings-panel,select,.srbox,.nomic'))return;if(!inp.closest('.simcard,.simstep')){inp.dataset.mic='0';return}/* alleen in de spelsimulatie */if((S.settings.simType||'kort')==='kort'&&inp.dataset.expect&&!inp.value){inp.value=inp.dataset.expect;inp.readOnly=true;inp.dataset.auto='1';inp.style.opacity='.85';inp.dataset.mic='0';return}/* automatisch invullen */inp.dataset.mic='1';
   const b=document.createElement('button');b.type='button';b.className='btn small micbtn';b.title='Inspreken';b.textContent='🎤';
   b.onclick=ev=>{ev.preventDefault();ev.stopPropagation();if(bad){alertMic(bad);return}if(b.rec){b.rec.stop();return}
    const r=new SR();r.lang='nl-NL';r.interimResults=true;r.maxAlternatives=5;b.rec=r;b.classList.add('on');const start=inp.value?inp.value+' ':'';
