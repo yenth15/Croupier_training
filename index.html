@@ -92,11 +92,11 @@ td .say{margin:0 0 0 6px}
 .lprog{margin:8px 0}.lprog-h{display:flex;justify-content:space-between;font-size:13px;margin-bottom:4px;gap:10px;flex-wrap:wrap}.lprog-h span{color:var(--mut)}
 .lmeta{display:flex;gap:10px;align-items:center;font-size:13px;color:var(--mut);margin-bottom:6px;flex-wrap:wrap}.lstreak{color:var(--ok);letter-spacing:2px}
 .lnew{background:#13261b;border:1px dashed var(--gold);border-radius:10px;padding:8px 12px;margin:0 0 10px;color:var(--txt)}
-.simtafel{margin-top:12px}.simtafel .bpw .tabwrap{border-radius:12px 12px 0 0;border-bottom:0}.simtafel .tb .tabwrap{border-radius:0 0 12px 12px}.simtafel .tb .zoom{display:none}
+.simtafel{margin-top:12px;display:flex;flex-direction:column}.simtafel.cview .bpw{order:2;margin-top:8px}.simtafel.cview>div:not(.bpw){order:1}.simtafel .bpw .tabwrap{border-radius:12px 12px 0 0;border-bottom:0}.simtafel .tb .tabwrap{border-radius:0 0 12px 12px}.simtafel .tb .zoom{display:none}
 .speed{margin:10px auto 0;max-width:340px;text-align:left;font-size:12px;color:var(--mut)}.spd-h,.spd-l{display:flex;justify-content:space-between}.spd-bar{position:relative;height:14px;background:#0c120f;border:1px solid #34443b;border-radius:99px;overflow:hidden;margin:4px 0}
 .spd-zone{position:absolute;top:0;bottom:0;background:rgba(201,165,74,.45);border-left:2px solid var(--gold);border-right:2px solid var(--gold)}.spd-fill{position:absolute;left:0;top:3px;height:6px;background:#f2f2f2;border-radius:99px;transition:width .1s linear}
 .dolly{touch-action:none}
-.washbox{position:absolute;right:8px;top:8px;display:flex;flex-direction:column;align-items:flex-end;gap:3px;z-index:2}.washbox .btn{padding:6px 10px;font-size:13px}#washMsg{font-size:12px;color:#9fe0b0;background:rgba(0,0,0,.45);border-radius:6px;padding:0 5px}#washMsg:empty{display:none}
+.washbox{position:absolute;left:8px;bottom:8px;display:flex;flex-direction:column;align-items:flex-start;gap:3px;z-index:2}.washbox .btn{padding:6px 10px;font-size:13px}#washMsg{font-size:12px;color:#9fe0b0;background:rgba(0,0,0,.45);border-radius:6px;padding:0 5px}#washMsg:empty{display:none}
 .endcard{text-align:center;padding:10px;border:1px solid var(--gold);border-radius:12px;background:#0e1612;margin-top:8px}.ec-t{font:600 20px Georgia,serif;color:var(--gold2)}.ec-n{font:600 34px Georgia,serif}.simlogc summary{cursor:pointer;color:var(--gold2)}#simLog .res{margin-top:6px}
 .simstep .hint{display:none}.simstep.showhint .hint{display:inline}.washalert{position:absolute;left:50%;top:40%;transform:translate(-50%,-50%);background:#b3261e;color:#fff;font:700 26px Georgia,serif;padding:16px 26px;border-radius:14px;border:3px solid #fff;box-shadow:0 0 0 6px rgba(179,38,30,.4),0 10px 30px rgba(0,0,0,.6);z-index:5;text-align:center;animation:wshake .5s 2;cursor:pointer}.washalert small{display:block;font:14px system-ui;margin-top:4px;opacity:.9}@keyframes wshake{0%,100%{transform:translate(-50%,-50%)}25%{transform:translate(-53%,-50%)}75%{transform:translate(-47%,-50%)}}
 .bnote{display:inline-flex;align-items:flex-start;justify-content:center;width:24px;height:44px;border:1px solid #111;border-radius:3px;font:700 10px system-ui;color:#111;padding-top:2px}.layopts{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin:8px 0}.layopt{background:#0b3d22!important;padding:8px!important;display:flex;justify-content:center;align-items:center;min-height:90px}
@@ -104,6 +104,9 @@ td .say{margin:0 0 0 6px}
 @media (max-width:700px){.simtafel svg.tab{min-width:0!important}.simtafel .tabwrap{overflow:hidden}.washbox .btn{padding:4px 7px;font-size:11px}.layopts{grid-template-columns:1fr}}
 .rotatehint{display:none;background:#2a2410;border:1px solid var(--gold);color:var(--gold2);border-radius:10px;padding:8px 10px;margin:0 0 10px;font-size:14px}
 @media (max-width:700px) and (orientation:portrait){.rotatehint{display:block}}
+.handmsg{font-size:12px;max-width:420px;background:rgba(0,0,0,.55);border-radius:6px;padding:0 5px}.handmsg:empty{display:none}.handmsg.bad{color:#ff9b94}.handmsg.ok{color:#9fe0b0}
+.hands{display:flex;gap:6px;align-items:stretch}.hand{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:0;padding:2px 8px;border-radius:10px;border:2px solid #2c4a3a;background:#0e1612;color:var(--ink,#eee);font:600 11px system-ui;cursor:pointer}.hand .hic{font-size:20px;line-height:1}.hand .hic.flip{display:inline-block;transform:scaleX(-1)}.hand.sel{border-color:var(--gold);background:#2a2410;box-shadow:0 0 0 3px rgba(227,198,116,.35)}
+.micbtn{padding:4px 8px!important;font-size:15px!important}.micbtn.on{background:#b3261e!important;color:#fff!important;animation:micp 1s infinite}@keyframes micp{50%{opacity:.6}}.micwarn{position:fixed;left:50%;bottom:20px;transform:translateX(-50%);background:#2a2410;border:1px solid var(--gold);color:var(--gold2);padding:10px 14px;border-radius:10px;z-index:99;max-width:90%}
 .payrack{margin:10px auto 0;max-width:360px;background:#0e1612;border:1px solid var(--gold);border-radius:12px;padding:10px;text-align:center}.pr-h{font-size:14px}.pr-pile{display:flex;gap:10px;align-items:center;justify-content:center;margin-top:6px}.pr-n{font:600 30px Georgia,serif;color:var(--gold2);min-width:50px}
 .simov{position:fixed;inset:0;background:rgba(0,0,0,.72);z-index:50;display:flex;align-items:center;justify-content:center;padding:12px}
 .simovin{background:var(--panel);border:1px solid var(--gold);border-radius:16px;padding:16px;width:min(440px,100%);max-height:100vh;overflow:auto;text-align:center}.simovin .fb{text-align:left}
@@ -363,9 +366,28 @@ function getSet(mod,def){const cur=S.settings[mod]||(S.settings[mod]={});Object.
    ========================================================= */
 const VBW=900,VBH=TM+300;
 function chipSVG(x,y,ch,count,extra=''){
- return `<g class="chip" ${extra}><circle cx="${x}" cy="${y+2}" r="14" fill="rgba(0,0,0,.45)"/><circle cx="${x}" cy="${y}" r="14" fill="${ch.c}" stroke="#fff" stroke-width="2.4" stroke-dasharray="4 3.4"/><circle cx="${x}" cy="${y}" r="9.5" fill="${ch.c}" stroke="rgba(0,0,0,.35)" stroke-width="1"/><text x="${x}" y="${y+4.5}" text-anchor="middle" font-size="13" font-weight="700" fill="${ch.t}">${count}</text></g>`;
+ return `<g class="chip" ${extra}><circle cx="${x}" cy="${y+2}" r="14" fill="rgba(0,0,0,.45)"/><circle cx="${x}" cy="${y}" r="14" fill="${ch.c}" stroke="#fff" stroke-width="2.4" stroke-dasharray="4 3.4"/><circle cx="${x}" cy="${y}" r="9.5" fill="${ch.c}" stroke="rgba(0,0,0,.35)" stroke-width="1"/><text class="cc" x="${x}" y="${y+0.5}" dominant-baseline="central" text-anchor="middle" font-size="13" font-weight="700" fill="${ch.t}">${count}</text></g>`;
 }
-function tableSVG(o={}){
+// tafelweergave: 'croupier' (croupier onderaan) of 'gast'; cilinder links/rechts op het scherm
+function tabOrient(){const v=S.settings.view||'croupier',c=S.settings.cyl||(v==='croupier'?'rechts':'links');
+ const a=(c==='rechts')?-1:1,d=(v==='croupier')?-1:1;return{a,d,v,c}}
+// binnenste hand = de hand aan de kant van de cilinder, gezien vanaf de croupier
+function innerHand(){const o=tabOrient();const croupierView=o.v==='croupier';return croupierView?(o.c==='rechts'?'R':'L'):(o.c==='links'?'R':'L')}
+function orientSVG(str){const {a,d,v}=tabOrient();if(a===1&&d===1)return str;
+ // teksten: in croupierzicht naar de gasten gericht (180° gedraaid), in gastzicht leesbaar voor de kijker
+ const ta=(v==='croupier'?-1:1)*a,td=(v==='croupier'?-1:1)*d;
+ str=str.replace(/<text\b([^>]*)>/g,(m,attrs)=>{const cc=/class="cc"/.test(attrs),ma=cc?a:ta,md=cc?d:td;if(ma===1&&md===1)return m;const x=+(attrs.match(/\sx="(-?[\d.]+)"/)||[0,0])[1],y=+(attrs.match(/\sy="(-?[\d.]+)"/)||[0,0])[1];
+  const t=`matrix(${ma} 0 0 ${md} ${x-ma*x} ${y-md*y})`;if(/\stransform="/.test(attrs))attrs=attrs.replace(/\stransform="/,` transform="${t} `);else attrs+=` transform="${t}"`;return `<text${attrs}>`});
+ // draaien/spiegelen in SVG zelf (geen CSS: werkt ook waar inline-stijlen geblokkeerd zijn)
+ const tx=a<0?VBW-100:0,ty=d<0?VBH:0;
+ return str.replace(/(<svg class="tab"[^>]*>)/,`$1<g class="orient" transform="matrix(${a} 0 0 ${d} ${tx} ${ty})">`).replace(/<\/svg>\s*$/,'</g></svg>')}
+// klik-coördinaten en later toegevoegde elementen gaan via de gedraaide groep
+(()=>{const P=SVGSVGElement.prototype,o=P.getScreenCTM;P.getScreenCTM=function(){if(this.classList&&this.classList.contains('tab')){const g=this.querySelector(':scope>g.orient');if(g)return g.getScreenCTM()}return o.call(this)};
+ const ap=Element.prototype.appendChild,ia=Element.prototype.insertAdjacentHTML;
+ P.appendChild=function(n){const g=this.classList&&this.classList.contains('tab')&&this.querySelector(':scope>g.orient');return ap.call(g||this,n)};
+ P.insertAdjacentHTML=function(p,h){const g=this.classList&&this.classList.contains('tab')&&p==='beforeend'&&this.querySelector(':scope>g.orient');return ia.call(g||this,p,h)}})();
+function tableSVG(o={}){return orientSVG(tableSVG0(o))}
+function tableSVG0(o={}){
  const hl=o.hl||new Set();
  let s=`<svg class="tab" viewBox="-60 0 ${VBW+20} ${VBH}" xmlns="http://www.w3.org/2000/svg" font-family="Georgia,serif">`;
  s+=`<defs><linearGradient id="fg" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#11603d"/><stop offset="1" stop-color="#0b4a2e"/></linearGradient></defs>`;
@@ -411,6 +433,7 @@ function tableSVG(o={}){
  (o.loose||[]).forEach(c=>{s+=chipSVG(c.x,c.y,CHIPC[c.color],c.count,'data-loose="1"')});
  if(o.dolly!==undefined&&o.dolly!==null){const d=cellXY(o.dolly);s+=`<g transform="translate(${d.x} ${d.y})"><circle r="21" fill="rgba(220,235,255,.18)" stroke="rgba(255,255,255,.9)" stroke-width="2.5"/><circle r="15" fill="none" stroke="rgba(255,255,255,.45)" stroke-width="1.5"/><path d="M-12 -10 A16 16 0 0 1 4 -17" stroke="rgba(255,255,255,.85)" stroke-width="3" fill="none" stroke-linecap="round"/></g>`}
  (o.ghosts||[]).forEach(g=>{const b=BY[g.id];s+=`<circle cx="${b.x}" cy="${b.y}" r="17" fill="none" stroke="${g.c}" stroke-width="3.5" stroke-dasharray="6 4"/>`});
+ if(o.winRing!==undefined&&o.winRing!==null){const c=cellXY(o.winRing);s+=`<circle cx="${c.x}" cy="${c.y}" r="25" fill="none" stroke="#3fe07a" stroke-width="5" opacity=".95"/>`}
  s+=`<circle id="hov" r="15" fill="none" stroke="#fff" stroke-width="2" opacity="0" pointer-events="none"/>`;
  s+=`</svg>`;return s;
 }
@@ -420,10 +443,13 @@ function nearestBet(svg,ev,list=BETS){
  return bd<=27?best:null;
 }
 function mountTable(el,o={}){
- el.innerHTML=`<div class="zoom"><button class="btn small" data-z="-1">− Uitzoomen</button><button class="btn small" data-z="1">+ Inzoomen</button></div><div class="tabwrap">${tableSVG(o)}</div>`;
+ el.innerHTML=`<div class="zoom"><button class="btn small" data-z="-1">− Uitzoomen</button><button class="btn small" data-z="1">+ Inzoomen</button><button class="btn small" data-or="view">↻ ${(S.settings.view||'croupier')==='croupier'?'Croupierzicht':'Gastzicht'}</button><button class="btn small" data-or="cyl">⇋ Cilinder ${tabOrient().c}</button></div><div class="tabwrap">${tableSVG(o)}</div>`;
  let z=S.settings._zoom||(window.innerWidth<700?900:760);
  const apply=()=>{const svg=$('svg',el);svg.style.minWidth=z+'px'};apply();
  $$('[data-z]',el).forEach(b=>b.onclick=()=>{z=Math.max(500,Math.min(1800,z+(+b.dataset.z)*150));S.settings._zoom=z;save();apply()});
+ $$('[data-or]',el).forEach(b=>b.onclick=()=>{const o2=tabOrient();if(b.dataset.or==='view'){S.settings.view=o2.v==='croupier'?'gast':'croupier'}else{S.settings.cyl=o2.c==='rechts'?'links':'rechts'}save();
+  $('[data-or="view"]',el).textContent='↻ '+((S.settings.view||'croupier')==='croupier'?'Croupierzicht':'Gastzicht');$('[data-or="cyl"]',el).textContent='⇋ Cilinder '+tabOrient().c;
+  const wrap=$('.tabwrap',el);wrap.innerHTML=tableSVG(o);apply();bind();document.dispatchEvent(new CustomEvent('tab-orient'))});
  const bind=()=>{const svg=$('svg',el);
   if(o.onPick){svg.style.cursor='pointer';
    svg.addEventListener('click',ev=>{const b=nearestBet(svg,ev,o.eu?BETS_EU:BETS);if(b&&!dupClick(b.id))o.onPick(b)});
@@ -1449,7 +1475,7 @@ function simRound(){let cols=shuffle(CHIPC.map((_,i)=>i));
 PAGES.sim=el=>{const SES={good:0,bad:0,rounds:0,t0:Date.now()};const sesTxt=()=>`Spel ${SES.rounds} · ${SES.good} goed · ${SES.bad} fout${SES.good+SES.bad?` · ${Math.round(SES.good/(SES.good+SES.bad)*100)}%`:''}`;const tol=r=>{const sv=document.querySelector('.simtafel svg.tab');if(!sv)return r;const k=sv.getBoundingClientRect().width/sv.viewBox.baseVal.width;return k<0.7?Math.min(26,r*0.7/k):r};ENTER=null;DBLCHECK=null;let R,T,stage,busy,cur7=null;
  const box=()=>$('.simstep',el);
  const nextBtn=label=>{if(label==='Nieuwe ronde')return endCard();
-  setTimeout(()=>{const n=$('#simNext',el);if(!n)return;const bad=box()&&$('.res.bad',box());setTimeout(()=>{const m=$('#simNext',el);if(m&&m===n){logIt();m.click()}},bad?2600:900)},0);
+  setTimeout(()=>{const n=$('#simNext',el);if(!n)return;const bad=box()&&$('.res.bad',box());if(bad){n.style.display='';n.className='btn primary';n.textContent='Verder →';n.addEventListener('click',logIt,{capture:true,once:true});return}setTimeout(()=>{const m=$('#simNext',el);if(m&&m===n){logIt();m.click()}},900)},0);
   return `<button id="simNext" style="display:none"></button>`};
  // alles wat er in deze handeling gebeurde naar het logboek
  const logIt=()=>{const L=$('#simLog',el);if(!L||!box())return;$$('.res',box()).forEach(r=>{const d=document.createElement('div');d.innerHTML=r.outerHTML;L.prepend(d.firstChild)});const c=$('#simLogN',el);if(c)c.textContent=L.children.length};
@@ -1468,6 +1494,24 @@ PAGES.sim=el=>{const SES={good:0,bad:0,rounds:0,t0:Date.now()};const sesTxt=()=>
   if(pend.washed)wmsg('✔ Goed gewassen','#9fe0b0');else{wmsg('✘ Handen wassen vergeten!','#ff9b94');{const wb=$('.washbox',el).parentNode;const a=document.createElement('div');a.className='washalert';a.innerHTML=`🧼 Handen wassen vergeten!<small>Moment ${pend.m}: ${esc(h.t)}</small><button class="btn small" style="margin-top:10px">OK, wegklikken</button>`;a.onclick=()=>a.remove();wb.appendChild(a)}flashLog(false,`Handen wassen vergeten – moment ${pend.m}: ${esc(h.t)}`)}};
  const setWash=m=>{pend={m,washed:false,checked:false}};
  const gate=(m,fn)=>()=>{fn();setWash(m)};
+ // ---- binnenste / buitenste hand (boek 10.8) ----
+ let hand=null;const HW={binnen:'binnenste',buiten:'buitenste'};
+ const HACT={take:['buiten','een wissel van een gast aannemen'],bank:['binnen','chips/stacks uit de chipperchamp pakken'],ball:['binnen','de kogel geven'],dolly:['buiten','de dolly plaatsen of wegnemen'],
+  bp:['buiten','buren of series aanwijzen in de burenprint'],aanzet:['buiten','aanzetten vanuit de burenprint'],open:['buiten','het nummer openen'],outk:['buiten','buitenkansen weghalen en betalen'],cut:['binnen','cutting / sliding off']};
+ const handKind=t=>{if(t.closest('#wTake'))return'take';if(t.closest('[data-w],[data-v],[data-p],#wPile'))return'bank';if(t.closest('#simBall'))return'ball';if(t.closest('[data-r]'))return'cut';
+  if(t.closest('.dolly'))return'dolly';if(t.closest('.bpw')&&[1.5,6,6.5,7,8].some(x=>Math.abs(stage-x)<.01||(stage>6&&stage<9)))return'bp';
+  if(t.closest('.tb svg.tab')){if(stage===7)return'aanzet';if(stage===9)return'open';if(stage===10||stage===11)return'outk'}return null};
+ const handCheck=(t,ev)=>{const k=handKind(t);if(!k)return true;if(k==='outk'&&stage===10){const svg=$('.tb svg.tab',el);const pt=svg.createSVGPoint();pt.x=ev.clientX;pt.y=ev.clientY;const p=pt.matrixTransform(svg.getScreenCTM().inverse());
+   const near=R.chips.find(c=>c.id.startsWith('out:')&&Math.hypot(BY[c.id].x-p.x,BY[c.id].y-p.y)<=tol(18));if(!near)return true}
+  R.handDone=R.handDone||{};const key=k+'@'+Math.floor(stage);
+  const [w,txt]=HACT[k],need=w,nm=h=>HW[h]+' hand';const ok=hand===need;
+  // elke handeling wordt gecontroleerd; voor de score telt per soort handeling de eerste keer
+  if(!R.handDone[key]){R.handDone[key]=1;rec(ok)}else if(!ok){R.bad++;SES.bad++;const b=$('#sesBar',el);if(b)b.textContent=sesTxt()}
+  if(!ok){const m=`<b>${hand?'Verkeerde hand':'Geen hand gekozen'}.</b> ${hand?`Je gebruikte de ${HW[hand]} hand. `:''}Je gebruikt de <b>${HW[w]} hand</b> voor ${txt} (10.8). De binnenste hand is de hand aan de kant van de cilinder.${hand?'':' Je had nog geen hand gekozen.'}`;flashLog(false,m);
+   const hm=$('#handMsg',el);if(hm){hm.innerHTML=hand?`✘ <b>Verkeerde hand</b> – ${txt} mag niet met de ${HW[hand]} hand, maar met de <b>${HW[w]} hand</b>.`:`✘ <b>Geen hand gekozen</b> – ${txt} doe je met de <b>${HW[w]} hand</b>.`;hm.className='handmsg bad'}}
+  else{const hm=$('#handMsg',el);if(hm){hm.textContent='✔ Goede hand';hm.className='handmsg ok';clearTimeout(hm.t);hm.t=setTimeout(()=>{hm.textContent='';hm.className='handmsg'},1500)}}
+  if(!ok){const hm=$('#handMsg',el);if(hm)hm.innerHTML+=' <b>Wissel eerst van hand.</b>'}return ok};
+ let blockNext=false;
  const doWash=()=>{if(pend&&!pend.checked&&!pend.washed){pend.washed=true;wmsg('🧼 Handen gewassen','#9fe0b0')}else wmsg('Handen wassen was nu niet nodig','#e3c674')};
  const clearHl=()=>{if(pend&&pend.checked)pend=null;if(T)T.redraw({chips:R.chips,loose:R.loose||[],ghosts:[]});drawBP()};
  window.__simStage=()=>stage;const newRound=(carry)=>{if(carry&&carry.type)carry=null;R=simRound();
@@ -1485,11 +1529,11 @@ PAGES.sim=el=>{const SES={good:0,bad:0,rounds:0,t0:Date.now()};const sesTxt=()=>
   R.intr=Math.random()<.35?genReq():null;if(carry)R.reqs.unshift(carry);R.carry=carry||null;
   R.wissel=null;R.place=null;R.t0=Date.now();R.good=0;R.bad=0;pend=null;window.__simR=()=>R;SES.rounds++;draw()};
  const draw=()=>{const oldLog=$('#simLog',el)?$('#simLog',el).innerHTML:'',oldHint=$('.simstep',el)&&$('.simstep',el).classList.contains('showhint'),oldOpen=$('.simlogc',el)&&$('.simlogc',el).open;el.innerHTML=head('Spelsimulatie','Speel aan één stuk door, zoals aan tafel.')+
-  `<div class="card"><div class="btns" style="margin:0 0 12px"><button class="btn" id="simNew">Opnieuw beginnen</button><button class="btn" id="simHint">💡 Hint tonen</button><span id="sesBar" style="align-self:center;color:var(--gold2);font-size:14px"></span></div>
+  `<div class="card"><div class="btns" style="margin:0 0 12px"><button class="btn" id="simNew">Opnieuw beginnen</button><button class="btn" id="simHint">💡 Hint tonen</button><button class="btn" id="simType">✍ ${(S.settings.simType||'kort')==='kort'?'Telreeksen: automatisch':'Telreeksen: zelf typen'}</button><span id="sesBar" style="align-self:center;color:var(--gold2);font-size:14px"></span></div>
   <div class="rotatehint">📱 Tip: draai je telefoon <b>liggend</b>, dan is het tableau groter en kun je de chips makkelijker aantikken.</div><div class="settings simstep" style="border-color:var(--gold)"></div>
-  <div class="simtafel"><div class="bpw"></div><div style="position:relative"><div class="tb"></div><div class="washbox"><button class="btn primary" id="simWash">🧼 Handen wassen</button><span id="washMsg"></span><button class="btn" id="waitG" style="display:none;background:#5a3d0c;border-color:var(--gold)">🙋 Wachtende gast</button></div></div></div></div>
+  <div class="simtafel${tabOrient().v==='croupier'?' cview':''}"><div class="bpw"></div><div style="position:relative"><div class="tb"></div><div class="washbox"><div class="hands"><button class="btn primary" id="simWash">🧼 Handen wassen</button>${innerHand()==='R'?'<button class="hand" data-hand="buiten"><span class="hic flip">✋</span>Buitenste</button><button class="hand" data-hand="binnen"><span class="hic">✋</span>Binnenste</button>':'<button class="hand" data-hand="binnen"><span class="hic flip">✋</span>Binnenste</button><button class="hand" data-hand="buiten"><span class="hic">✋</span>Buitenste</button>'}</div><div id="handMsg" class="handmsg"></div><span id="washMsg"></span><button class="btn" id="waitG" style="display:none;background:#5a3d0c;border-color:var(--gold)">🙋 Wachtende gast</button></div></div></div></div>
   <details class="card simlogc"><summary>Logboek (<span id="simLogN">0</span>)</summary><div id="simLog"></div></details>`;
-  $('#simWash',el).onclick=doWash;if(oldLog){$('#simLog',el).innerHTML=oldLog;$('#simLogN',el).textContent=$('#simLog',el).children.length}if(oldHint){box().classList.add('showhint');$('#simHint',el).textContent='💡 Hint verbergen'}if(oldOpen)$('.simlogc',el).open=true;$('#sesBar',el).textContent=sesTxt();
+  $('#simWash',el).onclick=doWash;$('#simType',el).onclick=()=>{S.settings.simType=(S.settings.simType||'kort')==='kort'?'typen':'kort';save();$('#simType',el).textContent='✍ '+(S.settings.simType==='kort'?'Telreeksen: automatisch':'Telreeksen: zelf typen')};if(oldLog){$('#simLog',el).innerHTML=oldLog;$('#simLogN',el).textContent=$('#simLog',el).children.length}if(oldHint){box().classList.add('showhint');$('#simHint',el).textContent='💡 Hint verbergen'}if(oldOpen)$('.simlogc',el).open=true;$('#sesBar',el).textContent=sesTxt();
   // aanwijzingen standaard verborgen: alleen invoervelden en knoppen blijven zichtbaar
   const sb=box();const wrapHints=()=>{[...sb.childNodes].forEach(nd=>{if(nd.nodeType===3&&!nd.textContent.trim())return;
     if(nd.nodeType===3||['B','I','BR','P','SPAN','EM'].includes(nd.tagName)&&!(nd.classList&&nd.classList.contains('hint'))&&!(nd.querySelector&&nd.querySelector('input,button'))){const w=document.createElement('span');w.className='hint';nd.replaceWith(w);w.appendChild(nd)}});
@@ -1497,8 +1541,12 @@ PAGES.sim=el=>{const SES={good:0,bad:0,rounds:0,t0:Date.now()};const sesTxt=()=>
   new MutationObserver(m=>{if(m.some(x=>x.target===sb))wrapHints()}).observe(sb,{childList:true});
   $('#simHint',el).onclick=()=>{const on=sb.classList.toggle('showhint');$('#simHint',el).textContent=on?'💡 Hint verbergen':'💡 Hint tonen'};
   // alleen echte handelingen tellen voor het wascontrole-moment: iets op tafel/burenprint aanpakken of een actieknop; typen telt nooit
-  el.querySelector('.card').addEventListener('pointerdown',ev=>{const t=ev.target;if(t.closest('#simWash,#simNew,#simHint,input,.washalert'))return;
-   if(t.closest('.simtafel')||t.closest('#wTake,[data-w],[data-v],[data-g],[data-p],[data-r],#wPile,#payOk,#pNok,.layopt,#simBall,#simOk,#simDone7,#simDone9,#simDone10,#simDone12'))washCheck()},true);
+  el.querySelector('.card').addEventListener('pointerdown',ev=>{const t=ev.target;if(t.closest('#simWash,#simNew,#simHint,input,.washalert,.hand,.hands'))return;
+   if(t.closest('.simtafel')||t.closest('#wTake,[data-w],[data-v],[data-g],[data-p],[data-r],#wPile,#payOk,#pNok,.layopt,#simBall,#simOk,#simDone7,#simDone9,#simDone10,#simDone12'))washCheck();if(!t.closest('.hands,.washalert')&&handCheck(t,ev)===false){ev.stopPropagation();ev.preventDefault();blockNext=true}},true);
+  el.querySelector('.card').addEventListener('click',ev=>{if(blockNext){blockNext=false;ev.stopPropagation();ev.preventDefault()}},true);
+  el.querySelector('.card').addEventListener('pointerup',ev=>{if(blockNext){setTimeout(()=>{blockNext=false},50)}},true);
+  $$('[data-hand]',el).forEach(b=>b.onclick=()=>{hand=b.dataset.hand;const hm=$('#handMsg',el);if(hm&&hm.classList.contains('bad')){hm.textContent='';hm.className='handmsg'}$$('[data-hand]',el).forEach(x=>x.classList.toggle('sel',x===b))});
+  if(hand)$$('[data-hand]',el).forEach(x=>x.classList.toggle('sel',x.dataset.hand===hand));document.addEventListener('tab-orient',()=>{if(location.hash==='#sim')newRound()},{once:true});
   drawBP();
   T=mountTable($('.tb',el),{chips:R.chips,loose:R.loose});
   $('.tb',el).addEventListener('click',ev=>{if((stage===1.5||stage===6||stage===7||stage===9||stage===10||stage===11||stage===12||stage===13)&&cur7){cur7(ev);return}});
@@ -1610,10 +1658,10 @@ PAGES.sim=el=>{const SES={good:0,bad:0,rounds:0,t0:Date.now()};const sesTxt=()=>
   // alternatief: per biljetsoort eerst fracties dan los
   t=0;g.forEach(({d,n})=>{const fs=fsz(d);for(let f=0;f<Math.floor(n/fs);f++){t+=d*fs;b.push(t)}for(let i=0;i<n%fs;i++){t+=d;b.push(t)}});
   return[a,b]};
- const showC=()=>{stage=1;const finishX=()=>finish();const {groups,A,mode}=R.wissel,N=A/5;setWash(8);let ph=0,pile=0,v100=0,v50=0;
+ const showC=()=>{stage=1;const AF=()=>{const {groups,A,mode}=R.wissel,N=A/5;if(ph===2)return cashCount(groups)[0].join(', ');if(ph===5)return mode==='kleur'?`${N} à 5 is ${A} voor ${A}`:`${A} voor ${A}`;return null};const finishX=()=>finish();const {groups,A,mode}=R.wissel,N=A/5;setWash(8);let ph=0,pile=0,v100=0,v50=0;
   const all=groups.flatMap(g=>Array(g.n).fill(g.d));const rough=shuffle(all);
   const norm=t=>t.toLowerCase().replace(/à/g,'a').replace(/=/g,' is ').replace(/[^a-z0-9 ]/g,' ').replace(/\s+/g,' ').trim();
-  const res=(ok,t)=>{rec(ok);$('#wfb',el).innerHTML=resBox(ok,t);if(!ok)flashLog(false,t)};
+  const res=(ok,t)=>{const au=window.__au;window.__au=null;if(!au)rec(ok);$('#wfb',el).innerHTML=resBox(ok,t);if(!ok)flashLog(false,t)};
   const vars=shuffle(['',...shuffle(['order','fsize','touch','orient','join','looseFirst'].filter(v=>JSON.stringify(cashLayout(groups,v).R)!==JSON.stringify(cashLayout(groups,'').R))).slice(0,3)]);
   const onTable=on=>{const svg=$('.tb svg.tab',el);if(!svg)return;$$('.cashA',svg).forEach(x=>x.remove());if(!on)return;const L=cashLayout(groups,''),sc=Math.min(1.6,240/L.w,62/L.h);
    svg.insertAdjacentHTML('beforeend',`<g class="cashA" transform="translate(${GX+2} ${TM-70}) scale(${sc})">${cashSVG(L).replace(/^<svg[^>]*>|<\/svg>$/g,'')}</g>`)};
@@ -1627,7 +1675,7 @@ PAGES.sim=el=>{const SES={good:0,bad:0,rounds:0,t0:Date.now()};const sesTxt=()=>
    const t=$('#wTake',el);if(t)t.onclick=()=>{ph=1;ui()};
    $$('.layopt',box()).forEach(b=>b.onclick=()=>{const ok=vars[+b.dataset.l]==='';const why={order:'de hoogste waarde moet het dichtst bij de cilinder liggen',fsize:'een fractie heeft het verkeerde aantal biljetten',touch:'losse biljetten mogen elkaar niet raken',orient:'één biljet leg je horizontaal, meerdere verticaal',join:'te veel fracties aan elkaar (10/100: max. 2, 20/200: 5, en bij 5/50/500 een opening na 20 stuks)',looseFirst:'losse biljetten horen náást de fracties, niet ervoor'}[vars[+b.dataset.l]];
     ph=2;ui();onTable(true);res(ok,ok?'Goed neergelegd in het werkgebied.':`Niet goed: ${why}. De juiste neerlegging ligt nu in het werkgebied.`)});
-   const i=$('#wSay',el);if(i){i.focus();$('#wSayOk',el).onclick=say}
+   const i=$('#wSay',el);if(i){i.focus();$('#wSayOk',el).onclick=say;const af=(S.settings.simType||'kort')==='kort'?AF():null;if(af){i.value=af;i.readOnly=true;i.dataset.auto='1';i.style.opacity='.85';i.insertAdjacentHTML('afterend','<span style="align-self:center;font-size:12px;color:var(--mut)">automatisch – Enter om verder te gaan</span>')}}
    $$('[data-w]',box()).forEach(b=>b.onclick=()=>{const d=+b.dataset.w;pile=d===0?0:Math.max(0,pile+d);$('.pr-n',box()).textContent=pile});
    $$('[data-v]',box()).forEach(b=>b.onclick=()=>{const d=+b.dataset.v;if(Math.abs(d)===100)v100=Math.max(0,v100+Math.sign(d));else v50=Math.max(0,v50+Math.sign(d));$('#n100',el).textContent=v100;$('#n50',el).textContent=v50});
    const pb=$('#wPile',el);if(pb)pb.onclick=()=>{let ok,txt;if(mode==='kleur'){ok=pile===N;txt=ok?`${N} kleurenchips gepakt.`:`Jij pakte ${pile}, het moeten er <b>${N}</b> zijn (${A} ÷ 5).`}
@@ -1635,7 +1683,7 @@ PAGES.sim=el=>{const SES={good:0,bad:0,rounds:0,t0:Date.now()};const sesTxt=()=>
     ph=5;ui();res(ok,txt)};
    $$('[data-g]',box()).forEach(b=>b.onclick=()=>{const a=plAns(N),M=N-a.used;if(a.p){R.reqs=[{p:a.p}].concat(M>0?[{give:M}]:[],R.reqs||[]);ph=9;ui();$('#wfb',el).innerHTML='';afterW();return}const right=M<=20?'over':'schuif',ok=b.dataset.g===right;ph=9;ui();res(ok,ok?(right==='over'?`${M} chips: overgeven.`:`${M} chips: schuiven.`):(right==='over'?`Bij ${M} chips (20 of minder) geef je ze <b>over</b>.`:`Bij ${M} chips (meer dan 20) ga je <b>schuiven</b>.`));finish()})};
   const finish=()=>{onTable(false);$('#wfb',el).insertAdjacentHTML('beforeend',`<div class="note" style="margin-top:6px">Het briefgeld gaat terug naar de trainer.</div>`+nextBtn());$('#simNext',el).onclick=gate(2,afterW)};
-  const say=()=>{const raw=$('#wSay',el).value,t=norm(raw);let ok,txt;
+  const say=()=>{const raw=$('#wSay',el).value,t=norm(raw);window.__au=$('#wSay',el).dataset.auto;let ok,txt;
    if(ph===2){const got=(raw.match(/\d+/g)||[]).map(Number);const [a,b]=cashCount(groups);ok=[a,b].some(s=>s.length===got.length&&s.every((x,k)=>x===got[k]));txt=ok?`Geteld: ${got.join(', ')}.`:`Tel eerst de fracties (totaal per fractie) en dan de losse biljetten: <b>${a.join(', ')}</b>`;ph=3}
    else if(ph===3){ok=t===`${A} te wisselen`;txt=ok?`"${A} te wisselen."`:`Je zegt: <b>"${A} te wisselen."</b>`;ph=4}
    else if(ph===5){if(mode==='kleur'){ok=new RegExp(`^${N} a 5 is ${A} voor ${A}$`).test(t);txt=ok?`"${N} à 5 is ${A} voor ${A}."`:`Je zegt: <b>"${N} à 5 is ${A} voor ${A}."</b>`;ph=7}else{ok=t===`${A} voor ${A}`;txt=ok?`"${A} voor ${A}."`:`Je zegt: <b>"${A} voor ${A}."</b>`;ph=9;ui();res(ok,txt);finish();return}}
@@ -1644,23 +1692,23 @@ PAGES.sim=el=>{const SES={good:0,bad:0,rounds:0,t0:Date.now()};const sesTxt=()=>
   ui()};
 
  // Waardechip wisselen (vóór de tafelcontrole): aannemen, '… te wisselen', kleurenchips pakken, aftikken, plaatsen vragen, overgeven/schuiven
- const showW=()=>{stage=1;const finishX=()=>{$('#wfb',el).insertAdjacentHTML('beforeend',nextBtn());$('#simNext',el).onclick=afterW};const {A,v}=R.wissel,N=A/5;setWash(8);let ph=0,pile=0;
+ const showW=()=>{stage=1;const AF=()=>{const {A}=R.wissel,N=A/5;return ph===3?`${N} à 5 is ${A} voor ${A}`:null};const finishX=()=>{$('#wfb',el).insertAdjacentHTML('beforeend',nextBtn());$('#simNext',el).onclick=afterW};const {A,v}=R.wissel,N=A/5;setWash(8);let ph=0,pile=0;
   const norm=t=>t.toLowerCase().replace(/à/g,'a').replace(/=/g,' is ').replace(/[^a-z0-9 ]/g,' ').replace(/\s+/g,' ').trim();
   const vchip=x=>`<span class="vchip">${x}</span>`;
-  const res=(ok,t)=>{rec(ok);$('#wfb',el).innerHTML=resBox(ok,t);if(!ok)flashLog(false,t)};
+  const res=(ok,t)=>{const au=window.__au;window.__au=null;if(!au)rec(ok);$('#wfb',el).innerHTML=resBox(ok,t);if(!ok)flashLog(false,t)};
   const ui=()=>{const parts=[`<div class="guestsay">Gast: <i>"Mag ik dit wisselen, à 5?"</i> ${ph===0?`<button class="btn small" id="wTake" title="Aannemen">${v.map(vchip).join('')}</button>`:`<span style="opacity:.6">${v.map(vchip).join('')}</span>`}</div>`];
    if(ph===1||ph===3||ph===4)parts.push(`<div class="btns"><input id="wSay" type="text" autocomplete="off" style="flex:1;min-width:200px"><button class="btn primary" id="wSayOk">Controleer</button></div>`);
    if(ph===2)parts.push(`<div class="payrack"><div class="pr-h">Kleurenchips pakken</div><div class="pr-pile"><span class="chipdot" style="background:#2f6fd6;width:26px;height:26px"></span><span class="pr-n">${pile}</span></div><div class="btns" style="justify-content:center;margin-top:6px"><button class="btn small" data-w="1">+1</button><button class="btn small" data-w="5">+5</button><button class="btn small" data-w="10">+10</button><button class="btn small" data-w="-1">−1</button><button class="btn small" data-w="0">Leeg</button></div><div class="btns" style="justify-content:center"><button class="btn primary" id="wPile">Aftikken</button></div></div>`);
    if(ph===5){const a=plAns(N);parts.push(`<div class="guestsay">Gast: <i>"${plTxt(a)}"</i></div>`+(!a.p?`<div class="btns"><button class="btn" data-g="over">Overgeven</button><button class="btn" data-g="schuif">Schuiven</button></div>`:`<button class="btn" data-g="none" style="display:none"></button>${(setTimeout(()=>{const b=$('[data-g="none"]',el);if(b)b.click()},1600),'')}`))}
    box().innerHTML=parts.join('')+`<div id="wfb"></div>`;
    const t=$('#wTake',el);if(t)t.onclick=()=>{ph=1;ui()};
-   const i=$('#wSay',el);if(i){i.focus();$('#wSayOk',el).onclick=say}
+   const i=$('#wSay',el);if(i){i.focus();$('#wSayOk',el).onclick=say;const af=(S.settings.simType||'kort')==='kort'?AF():null;if(af){i.value=af;i.readOnly=true;i.dataset.auto='1';i.style.opacity='.85';i.insertAdjacentHTML('afterend','<span style="align-self:center;font-size:12px;color:var(--mut)">automatisch – Enter om verder te gaan</span>')}}
    $$('[data-w]',box()).forEach(b=>b.onclick=()=>{const d=+b.dataset.w;pile=d===0?0:Math.max(0,pile+d);$('.pr-n',box()).textContent=pile});
    const p=$('#wPile',el);if(p)p.onclick=()=>{const ok=pile===N,got=pile;ph=3;ui();res(ok,ok?`${N} kleurenchips gepakt.`:`Jij pakte ${got} kleurenchips, het moeten er <b>${N}</b> zijn (${A} ÷ 5).`)};
    $$('[data-g]',box()).forEach(b=>b.onclick=()=>{const a=plAns(N),M=N-a.used;if(a.p){R.reqs=[{p:a.p}].concat(M>0?[{give:M}]:[],R.reqs||[]);ph=9;ui();$('#wfb',el).innerHTML='';afterW();return}const right=M<=20?'over':'schuif',ok=b.dataset.g===right;ph=6;ui();
     res(ok,ok?(right==='over'?`${M} chips: overgeven.`:`${M} chips: schuiven.`):(right==='over'?`Bij ${M} chips (20 of minder) geef je ze <b>over</b>.`:`Bij ${M} chips (meer dan 20) ga je <b>schuiven</b>.`));
     $('#wfb',el).insertAdjacentHTML('beforeend',nextBtn());$('#simNext',el).onclick=gate(2,afterW)})};
-  const say=()=>{const t=norm($('#wSay',el).value);let ok,txt;
+  const say=()=>{const t=norm($('#wSay',el).value);window.__au=$('#wSay',el).dataset.auto;let ok,txt;
    if(ph===1){ok=t===`${A} te wisselen`;txt=ok?`"${A} te wisselen."`:`Je zegt: <b>"${A} te wisselen."</b> (geen euro, geen waarde – alleen het bedrag)`;ph=2}
    else if(ph===3){ok=new RegExp(`^${N} a 5 is ${A} voor ${A}$`).test(t);txt=ok?`"${N} à 5 is ${A} voor ${A}."`:`Je zegt: <b>"${N} à 5 is ${A} voor ${A}."</b>`;ph=4}
    else{ok=/plaats/.test(t);txt=ok?'Netjes gevraagd of je het ergens mag plaatsen.':'Vraag de gast of je het ergens voor hem mag <b>plaatsen</b>.';ph=5}
@@ -1719,10 +1767,10 @@ PAGES.sim=el=>{const SES={good:0,bad:0,rounds:0,t0:Date.now()};const sesTxt=()=>
    R.win=WHEEL[dropIdx];
    const sr=sweepRev;const ok=sr!==null&&sr>=3&&sr<=5;rec(ok);
    const msg=sr===null?'Je hebt geen sweep gedaan voordat de kogel viel.':sr>5?`Te vroeg: de kogel had nog ongeveer ${sr.toFixed(1)} rondes te gaan.`:sr<3?`Te laat: de kogel had nog maar ongeveer ${sr.toFixed(1)} rondes te gaan.`:`Goed getimed: nog ongeveer ${sr.toFixed(1)} rondes.`;
-   $('.fb',ov).innerHTML=resBox(ok,msg)+`<div class="qbig" style="text-align:center;margin:6px 0">Winnend nummer: ${lab(R.win)}</div><div class="btns" style="justify-content:center"><button class="btn primary" id="simClose">Verder →</button></div>`;
-   $('#simClose',ov).onclick=()=>{if(stopped)return;stopped=true;ov.remove();after4()};setTimeout(()=>{const b=$('#simClose',ov);if(b)b.click()},ok?1800:3200)};
+   $('.fb',ov).innerHTML=resBox(ok,msg)+`<div class="qbig" style="text-align:center;margin:6px 0">Winnend nummer: ${lab(R.win)}</div><div class="btns" style="justify-content:center"><button class="btn primary" id="simClose">Cilinder sluiten</button></div>`;
+   $('#simClose',ov).onclick=()=>{if(stopped)return;stopped=true;ov.remove();after4()}};
   return ()=>{stopped=true;ov.remove()}};
- const after4=()=>{stage=5;setWash(12);box().innerHTML=`<b>De kogel is gevallen.</b> Pak de <b>dolly</b> (rechts naast het tableau) met je muis en zet hem op het winnende nummer.<div class="fb"></div>`;
+ const after4=()=>{stage=5;setWash(12);T.redraw({winRing:R.win});box().innerHTML=`<b>De kogel is gevallen.</b> Pak de <b>dolly</b> (rechts naast het tableau) met je muis en zet hem op het winnende nummer.<div class="fb"></div>`;
   T.redraw({dolly:null});const svg=$('.tb svg.tab',el);const NS='http://www.w3.org/2000/svg';const g=document.createElementNS(NS,'g');g.setAttribute('class','dolly');
   g.innerHTML=`<circle cx="0" cy="0" r="21" fill="rgba(220,235,255,.18)" stroke="rgba(255,255,255,.9)" stroke-width="2.5"/><circle cx="0" cy="0" r="15" fill="none" stroke="rgba(255,255,255,.45)" stroke-width="1.5"/><path d="M-12 -10 A16 16 0 0 1 4 -17" stroke="rgba(255,255,255,.85)" stroke-width="3" fill="none" stroke-linecap="round"/>`;
   let pos={x:GX+755,y:TM+235};const place=()=>g.setAttribute('transform',`translate(${pos.x} ${pos.y})`);place();svg.appendChild(g);g.style.cursor='grab';
@@ -2056,6 +2104,20 @@ function route(){
 window.addEventListener('hashchange',()=>{if(document.body.classList.contains('exam')){history.replaceState(null,'','#toets');return}route()});
 $('#menuBtn').onclick=()=>$('#nav').classList.toggle('open');
 route();
+
+/* ===== Inspreken (Web Speech API, Nederlands) ===== */
+(()=>{const SR=window.SpeechRecognition||window.webkitSpeechRecognition;if(!SR)return;
+ const add=inp=>{if(inp.dataset.mic||inp.readOnly||inp.type==='number'||inp.type==='hidden')return;inp.dataset.mic='1';
+  const b=document.createElement('button');b.type='button';b.className='btn small micbtn';b.title='Inspreken';b.textContent='🎤';
+  b.onclick=ev=>{ev.preventDefault();ev.stopPropagation();if(b.rec){b.rec.stop();return}
+   const r=new SR();r.lang='nl-NL';r.interimResults=true;r.maxAlternatives=1;b.rec=r;b.classList.add('on');const start=inp.value?inp.value+' ':'';
+   r.onresult=e=>{let t='';for(const x of e.results)t+=x[0].transcript;inp.value=start+t;inp.dispatchEvent(new Event('input',{bubbles:true}))};
+   r.onerror=e=>{b.classList.remove('on');b.rec=null;if(e.error==='not-allowed'||e.error==='service-not-allowed')alertMic()};
+   r.onend=()=>{b.classList.remove('on');b.rec=null;inp.focus()};try{r.start()}catch(e){b.classList.remove('on');b.rec=null}};
+  inp.insertAdjacentElement('afterend',b)};
+ let warned=false;const alertMic=()=>{if(warned)return;warned=true;const d=document.createElement('div');d.className='micwarn';d.textContent='De microfoon mag hier niet gebruikt worden. Sta de microfoon toe in je browser, of open de site via croupier-training.onrender.com in Chrome of Edge.';document.body.appendChild(d);setTimeout(()=>d.remove(),6000)};
+ const scan=()=>document.querySelectorAll('#main input[type=text],#main input:not([type])').forEach(add);
+ new MutationObserver(scan).observe(document.body,{childList:true,subtree:true});scan()})();
 </script>
 </body>
 </html>
