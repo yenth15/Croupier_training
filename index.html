@@ -375,19 +375,25 @@ function tabOrient(){const v=S.settings.view||'croupier',c=S.settings.cyl||(v===
  const a=(c==='rechts')?-1:1,d=(v==='croupier')?-1:1;return{a,d,v,c}}
 // binnenste hand = de hand aan de kant van de cilinder, gezien vanaf de croupier
 function innerHand(){const o=tabOrient();const croupierView=o.v==='croupier';return croupierView?(o.c==='rechts'?'R':'L'):(o.c==='links'?'R':'L')}
-function orientSVG(str){const {a,d,v}=tabOrient();if(a===1&&d===1)return str;
- // teksten: in croupierzicht naar de gasten gericht (180° gedraaid), in gastzicht leesbaar voor de kijker
- const ta=(v==='croupier'?-1:1)*a,td=(v==='croupier'?-1:1)*d;
- str=str.replace(/<text\b([^>]*)>/g,(m,attrs)=>{const cc=/class="cc"/.test(attrs),ma=cc?a:ta,md=cc?d:td;if(ma===1&&md===1)return m;const x=+(attrs.match(/\sx="(-?[\d.]+)"/)||[0,0])[1],y=+(attrs.match(/\sy="(-?[\d.]+)"/)||[0,0])[1];
-  const t=`matrix(${ma} 0 0 ${md} ${x-ma*x} ${y-md*y})`;if(/\stransform="/.test(attrs))attrs=attrs.replace(/\stransform="/,` transform="${t} `);else attrs+=` transform="${t}"`;return `<text${attrs}>`});
- // draaien/spiegelen in SVG zelf (geen CSS: werkt ook waar inline-stijlen geblokkeerd zijn)
- const tx=a<0?VBW-100:0,ty=d<0?VBH:0;
- return str.replace(/(<svg class="tab"[^>]*>)/,`$1<g class="orient" transform="matrix(${a} 0 0 ${d} ${tx} ${ty})">`).replace(/<\/svg>\s*$/,'</g></svg>')}
+function orientSVG(str){const {a,d,v}=tabOrient();if(a===1&&d===1)return str.replace('<!--CHIPS-->','');
+ const tx=a<0?VBW-100:0,ty=d<0?VBH:0,W=VBW-100;
+ // tafelteksten in een eigen laag zonder spiegeling (scherper): croupierzicht = 180° gedraaid naar de gasten, gastzicht = rechtop
+ const rot=v==='croupier',G=rot?`matrix(-1 0 0 -1 ${W} ${VBH})`:'matrix(1 0 0 1 0 0)';
+ const open=str.match(/<svg class="tab"[^>]*>/)[0];let body=str.slice(open.length).replace(/<\/svg>\s*$/,'');
+ const mk=body.indexOf('<!--CHIPS-->');let pre=mk<0?body:body.slice(0,mk),post=mk<0?'':body.slice(mk+12);
+ const labels=[];pre=pre.replace(/<text\b([^>]*)>([\s\S]*?)<\/text>/g,(m,at,inner)=>{const x=+(at.match(/\sx="(-?[\d.]+)"/)||[0,0])[1],y=+(at.match(/\sy="(-?[\d.]+)"/)||[0,0])[1];
+  let sx=a*x+tx,sy=d*y+ty;if(rot){sx=W-sx;sy=VBH-sy}
+  labels.push(`<text${at.replace(/\sx="(-?[\d.]+)"/,` x="${sx}"`).replace(/\sy="(-?[\d.]+)"/,` y="${sy}"`)}>${inner}</text>`);return ''});
+ // fiche-getallen leesbaar voor de croupier
+ post=post.replace(/<text\b([^>]*)>/g,(m,at)=>{if(!/class="cc"/.test(at))return m;const x=+(at.match(/\sx="(-?[\d.]+)"/)||[0,0])[1],y=+(at.match(/\sy="(-?[\d.]+)"/)||[0,0])[1];return `<text${at} transform="matrix(${a} 0 0 ${d} ${x-a*x} ${y-d*y})">`});
+ const M=`matrix(${a} 0 0 ${d} ${tx} ${ty})`;
+ return `${open}<g class="orient" transform="${M}">${pre}</g><g class="labels" transform="${G}" pointer-events="none">${labels.join('')}</g><g class="orient" transform="${M}">${post}</g></svg>`}
 // klik-coördinaten en later toegevoegde elementen gaan via de gedraaide groep
 (()=>{const P=SVGSVGElement.prototype,o=P.getScreenCTM;P.getScreenCTM=function(){if(this.classList&&this.classList.contains('tab')){const g=this.querySelector(':scope>g.orient');if(g)return g.getScreenCTM()}return o.call(this)};
  const ap=Element.prototype.appendChild,ia=Element.prototype.insertAdjacentHTML;
- P.appendChild=function(n){const g=this.classList&&this.classList.contains('tab')&&this.querySelector(':scope>g.orient');return ap.call(g||this,n)};
- P.insertAdjacentHTML=function(p,h){const g=this.classList&&this.classList.contains('tab')&&p==='beforeend'&&this.querySelector(':scope>g.orient');return ia.call(g||this,p,h)}})();
+ const lastG=el=>{const L=el.querySelectorAll(':scope>g.orient');return L[L.length-1]};
+ P.appendChild=function(n){const g=this.classList&&this.classList.contains('tab')&&lastG(this);return ap.call(g||this,n)};
+ P.insertAdjacentHTML=function(p,h){const g=this.classList&&this.classList.contains('tab')&&p==='beforeend'&&lastG(this);return ia.call(g||this,p,h)}})();
 function tableSVG(o={}){return orientSVG(tableSVG0(o))}
 function tableSVG0(o={}){
  const hl=o.hl||new Set();
@@ -416,6 +422,7 @@ function tableSVG0(o={}){
  s+=`<rect x="${GX}" y="${TM+180}" width="720" height="100" fill="none" stroke="${TL}" stroke-width="3"/>`;
  // Markeringen voor naslagwerk
  (o.marks||[]).forEach(m=>{const b=BY[m.id];s+=`<circle cx="${b.x}" cy="${b.y}" r="16" fill="none" stroke="${m.c||'#e3c674'}" stroke-width="3" stroke-dasharray="${m.dash?'5 4':'0'}"/>`;if(m.txt)s+=`<text x="${b.x}" y="${b.y+34}" text-anchor="middle" fill="#e3c674" font-size="12" font-family="system-ui">${m.txt}</text>`});
+ s+='<!--CHIPS-->';
  // Chips: per inzetpositie gegroepeerd; meerdere kleuren trapsgewijs naar boven
  const groups={};(o.chips||[]).forEach(c=>{(groups[c.id]=groups[c.id]||[]).push(c)});
  const F=o.focus;const ents=Object.entries(groups).map(([id,list])=>[id,F===undefined?list:list.slice().sort((a,b)=>(a.color===F)-(b.color===F))]);
