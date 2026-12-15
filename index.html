@@ -2126,7 +2126,7 @@ route();
    const isBet=a=>new Set(a).size===a.length&&typeof BETS!=='undefined'&&BETS.some(b=>b.nums.length===a.length&&a.every(n=>b.nums.includes(n)));
    const good=res.filter(isBet).sort((x,y)=>x.length-y.length);return good.length?good[0].join('/'):tok})};
  // croupierwoorden die de spraakherkenning vaak verkeerd verstaat
- const WORDS=[[/\b(oor|or|orf|ore)\s*(veel|fel|fe|vel|feel)\s*(eens|ens|lijns|lens|lins|lang|en)\b/gi,'orphelins'],[/\borf[ea]l(ijn|ein|ine|in)s?\b/gi,'orphelins'],[/\borpheline?s?\b/gi,'orphelins'],[/\boffelijns?\b/gi,'orphelins'],
+ const WORDS=[[/\b(hoogvliet|hoog vliet|ooglens|oog lens|ochtend|the office|office|ofelins?|offelins?|offline|offlines|orfeo|of lens|of fe lijns|alfalens|orphelijn|orfelijn|over lijns|oogvlies)\b/gi,'orphelins'],[/\b(oor|or|orf|ore)\s*(veel|fel|fe|vel|feel)\s*(eens|ens|lijns|lens|lins|lang|en)\b/gi,'orphelins'],[/\borf[ea]l(ijn|ein|ine|in)s?\b/gi,'orphelins'],[/\borpheline?s?\b/gi,'orphelins'],[/\boffelijns?\b/gi,'orphelins'],
   [/\b(zero|nul)[\s-]*(spel|speel|spell)\b/gi,'zero-spel'],[/\bburen\s*print\b/gi,'burenprint'],[/\bbuurman\s*print\b/gi,'burenprint'],[/\bdoll(ie|y|i)\b/gi,'dolly'],
   [/\bmank\b/gi,'manque'],[/\bman ?ke\b/gi,'manque'],[/\bpasse?\b/gi,'passe'],[/\b(a|à|ah|aa)\s+(vijf|5)\b/gi,'à 5'],[/\bvoor vijf\b/gi,'à 5'],
   [/\bklein[e]? serie\b/gi,'kleine serie'],[/\bgrote serie\b/gi,'grote serie'],[/\bdubbel\b/gi,'dubbel'],[/\bvoisins?\b/gi,'voisins'],
