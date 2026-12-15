@@ -1657,7 +1657,7 @@ PAGES.sim=el=>{const SES={good:0,bad:0,rounds:0,t0:Date.now()};const sesTxt=()=>
   g.forEach(({d,n})=>{for(let i=0;i<n%fsz(d);i++){t+=d;a.push(t)}});
   // alternatief: per biljetsoort eerst fracties dan los
   t=0;g.forEach(({d,n})=>{const fs=fsz(d);for(let f=0;f<Math.floor(n/fs);f++){t+=d*fs;b.push(t)}for(let i=0;i<n%fs;i++){t+=d;b.push(t)}});
-  return[a,b]};
+  return[b,b]}; // volgorde: van cilinder naar boudin = hoogste biljet eerst, per soort eerst fracties dan losse biljetten
  const showC=()=>{stage=1;const AF=()=>{const {groups,A,mode}=R.wissel,N=A/5;if(ph===2)return cashCount(groups)[0].join(', ');if(ph===5)return mode==='kleur'?`${N} à 5 is ${A} voor ${A}`:`${A} voor ${A}`;return null};const finishX=()=>finish();const {groups,A,mode}=R.wissel,N=A/5;setWash(8);let ph=0,pile=0,v100=0,v50=0;
   const all=groups.flatMap(g=>Array(g.n).fill(g.d));const rough=shuffle(all);
   const norm=t=>t.toLowerCase().replace(/à/g,'a').replace(/=/g,' is ').replace(/[^a-z0-9 ]/g,' ').replace(/\s+/g,' ').trim();
@@ -1684,7 +1684,7 @@ PAGES.sim=el=>{const SES={good:0,bad:0,rounds:0,t0:Date.now()};const sesTxt=()=>
    $$('[data-g]',box()).forEach(b=>b.onclick=()=>{const a=plAns(N),M=N-a.used;if(a.p){R.reqs=[{p:a.p}].concat(M>0?[{give:M}]:[],R.reqs||[]);ph=9;ui();$('#wfb',el).innerHTML='';afterW();return}const right=M<=20?'over':'schuif',ok=b.dataset.g===right;ph=9;ui();res(ok,ok?(right==='over'?`${M} chips: overgeven.`:`${M} chips: schuiven.`):(right==='over'?`Bij ${M} chips (20 of minder) geef je ze <b>over</b>.`:`Bij ${M} chips (meer dan 20) ga je <b>schuiven</b>.`));finish()})};
   const finish=()=>{onTable(false);$('#wfb',el).insertAdjacentHTML('beforeend',`<div class="note" style="margin-top:6px">Het briefgeld gaat terug naar de trainer.</div>`+nextBtn());$('#simNext',el).onclick=gate(2,afterW)};
   const say=()=>{const raw=$('#wSay',el).value,t=norm(raw);window.__au=$('#wSay',el).dataset.auto;let ok,txt;
-   if(ph===2){const got=(raw.match(/\d+/g)||[]).map(Number);const [a,b]=cashCount(groups);ok=[a,b].some(s=>s.length===got.length&&s.every((x,k)=>x===got[k]));txt=ok?`Geteld: ${got.join(', ')}.`:`Tel eerst de fracties (totaal per fractie) en dan de losse biljetten: <b>${a.join(', ')}</b>`;ph=3}
+   if(ph===2){const got=(raw.match(/\d+/g)||[]).map(Number);const [a,b]=cashCount(groups);ok=[a,b].some(s=>s.length===got.length&&s.every((x,k)=>x===got[k]));txt=ok?`Geteld: ${got.join(', ')}.`:`Tel van de cilinder naar de boudin: hoogste biljet eerst, per soort eerst de fracties en dan de losse biljetten: <b>${a.join(', ')}</b>`;ph=3}
    else if(ph===3){ok=t===`${A} te wisselen`;txt=ok?`"${A} te wisselen."`:`Je zegt: <b>"${A} te wisselen."</b>`;ph=4}
    else if(ph===5){if(mode==='kleur'){ok=new RegExp(`^${N} a 5 is ${A} voor ${A}$`).test(t);txt=ok?`"${N} à 5 is ${A} voor ${A}."`:`Je zegt: <b>"${N} à 5 is ${A} voor ${A}."</b>`;ph=7}else{ok=t===`${A} voor ${A}`;txt=ok?`"${A} voor ${A}."`:`Je zegt: <b>"${A} voor ${A}."</b>`;ph=9;ui();res(ok,txt);finish();return}}
    else{ok=/plaats/.test(t);txt=ok?'Netjes gevraagd of je het ergens mag plaatsen.':'Vraag de gast of je het ergens voor hem mag <b>plaatsen</b>.';ph=8}
