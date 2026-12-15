@@ -2112,10 +2112,11 @@ route();
   b.onclick=ev=>{ev.preventDefault();ev.stopPropagation();if(b.rec){b.rec.stop();return}
    const r=new SR();r.lang='nl-NL';r.interimResults=true;r.maxAlternatives=1;b.rec=r;b.classList.add('on');const start=inp.value?inp.value+' ':'';
    r.onresult=e=>{let t='';for(const x of e.results)t+=x[0].transcript;inp.value=start+t;inp.dispatchEvent(new Event('input',{bubbles:true}))};
-   r.onerror=e=>{b.classList.remove('on');b.rec=null;if(e.error==='not-allowed'||e.error==='service-not-allowed')alertMic()};
-   r.onend=()=>{b.classList.remove('on');b.rec=null;inp.focus()};try{r.start()}catch(e){b.classList.remove('on');b.rec=null}};
+   r.onerror=e=>{b.classList.remove('on');b.rec=null;alertMic(e.error)};
+   r.onend=()=>{b.classList.remove('on');b.rec=null;inp.focus()};try{r.start()}catch(e){b.classList.remove('on');b.rec=null;alertMic('start')}};
   inp.insertAdjacentElement('afterend',b)};
- let warned=false;const alertMic=()=>{if(warned)return;warned=true;const d=document.createElement('div');d.className='micwarn';d.textContent='De microfoon mag hier niet gebruikt worden. Sta de microfoon toe in je browser, of open de site via croupier-training.onrender.com in Chrome of Edge.';document.body.appendChild(d);setTimeout(()=>d.remove(),6000)};
+ const MSG={'not-allowed':'De microfoon mag hier niet gebruikt worden. Klik op het slotje links van het webadres en zet Microfoon op Toestaan. In de oefensite binnen Claude kan dit niet: gebruik croupier-training.onrender.com.','service-not-allowed':'Deze browser heeft geen spraakherkenning. Gebruik Google Chrome of Microsoft Edge (niet de browser in de Claude-app, Brave of Opera).','network':'Deze browser kan de spraakherkenning niet bereiken. Gebruik Google Chrome of Microsoft Edge met internet (de browser in de Claude-app werkt hiervoor niet).','audio-capture':'Er is geen microfoon gevonden. Controleer of je microfoon is aangesloten en in Windows als standaard is ingesteld.','no-speech':'Ik hoorde niets. Klik op 🎤 en spreek direct daarna.','aborted':null};
+ const alertMic=code=>{const t=code in MSG?MSG[code]:'Inspreken lukt niet ('+code+'). Probeer Google Chrome of Microsoft Edge.';if(!t)return;document.querySelectorAll('.micwarn').forEach(x=>x.remove());const d=document.createElement('div');d.className='micwarn';d.textContent='🎤 '+t;document.body.appendChild(d);setTimeout(()=>d.remove(),8000)};
  const scan=()=>document.querySelectorAll('#main input[type=text],#main input:not([type])').forEach(add);
  new MutationObserver(scan).observe(document.body,{childList:true,subtree:true});scan()})();
 </script>
