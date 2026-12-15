@@ -1664,7 +1664,10 @@ PAGES.sim=el=>{const SES={good:0,bad:0,rounds:0,t0:Date.now()};const sesTxt=()=>
   const res=(ok,t)=>{const au=window.__au;window.__au=null;if(!au)rec(ok);$('#wfb',el).innerHTML=resBox(ok,t);if(!ok)flashLog(false,t)};
   const vars=shuffle(['',...shuffle(['order','fsize','touch','orient','join','looseFirst'].filter(v=>JSON.stringify(cashLayout(groups,v).R)!==JSON.stringify(cashLayout(groups,'').R))).slice(0,3)]);
   const onTable=on=>{const svg=$('.tb svg.tab',el);if(!svg)return;$$('.cashA',svg).forEach(x=>x.remove());if(!on)return;const L=cashLayout(groups,''),sc=Math.min(1.6,240/L.w,62/L.h);
-   svg.insertAdjacentHTML('beforeend',`<g class="cashA" transform="translate(${GX+2} ${TM-70}) scale(${sc})">${cashSVG(L).replace(/^<svg[^>]*>|<\/svg>$/g,'')}</g>`)};
+   const {a:oa,d:od}=tabOrient();let inner=cashSVG(L).replace(/^<svg[^>]*>|<\/svg>$/g,'');
+   // biljetten liggen leesbaar naar de croupier toe (niet mee gedraaid zoals de tafelteksten)
+   if(!(oa===1&&od===1))inner=inner.replace(/<text\b([^>]*)>/g,(m,at)=>{const x=+(at.match(/\sx="(-?[\d.]+)"/)||[0,0])[1],y=+(at.match(/\sy="(-?[\d.]+)"/)||[0,0])[1];return `<text${at} transform="matrix(${oa} 0 0 ${od} ${x-oa*x} ${y-od*y})">`});
+   svg.insertAdjacentHTML('beforeend',`<g class="cashA" transform="translate(${GX+2} ${TM-70}) scale(${sc})">${inner}</g>`)};
   const ui=()=>{const p=[`<div class="guestsay">Gast: <i>"Mag ik dit wisselen?"</i> ${ph===0?`<button class="btn small" id="wTake" title="Aannemen" style="display:flex;gap:2px;flex-wrap:wrap;max-width:320px">${groups.slice().sort((a,b)=>b.d-a.d).map(g=>`<span style="display:inline-flex;align-items:center;gap:4px;margin-right:10px;font-weight:700">${g.n} ×<span class="bnote" style="background:${NOTEC[g.d]}">${g.d}</span></span>`).join('')}</button>`:''}</div>`];
    if(ph===1)p.push(`<div class="layopts">${(()=>{const Ls=vars.map(v=>cashLayout(groups,v)),mw=Math.max(...Ls.map(l=>l.w)),sc=Math.min(2.2,400/mw);return Ls.map((l,i)=>`<button class="btn layopt" data-l="${i}">${cashSVG({...l,w:mw},sc)}</button>`).join('')})()}</div>`);
    if(ph===2||ph===3||ph===5||ph===7)p.push(`<div class="btns"><input id="wSay" type="text" autocomplete="off" style="flex:1;min-width:200px"><button class="btn primary" id="wSayOk">Controleer</button></div>`);
