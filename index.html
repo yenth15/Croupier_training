@@ -1238,7 +1238,8 @@ M({id:'buren',title:'Burenprint',ch:'',
    return{focus:()=>$('[data-sr]',area).focus(),check:()=>{const sel=ORD.filter(k=>$(`[data-sr="${k}"]`,area).checked),geen=$('[data-sr="geen"]',area).checked;
      const want=Object.keys(hit);let ok=want.length?(!geen&&sel.length===want.length&&want.every(k=>sel.includes(k))):(geen&&!sel.length);const rows=[];
      sel.forEach(k=>{const typed=($(`[data-sri="${k}"]`,area).value||'').split(/[,;]+|\s+en\s+|\s+/).map(x=>x.trim()).filter(Boolean).map(nz);const exp=(hit[k]||[]).map(nz);
-      const good=exp.length&&typed.length===exp.length&&exp.every(x=>typed.includes(x));if(!good)ok=false;$(`[data-sri="${k}"]`,area).style.borderColor=good?'#3fbf6f':'#e0645c'});
+      const alt=x=>{const p=x.split('/');return p.length===4?[x,p[0]+'/'+p[3]]:[x]}; /* corner mag ook als 25/29 */
+      const good=exp.length&&typed.length===exp.length&&exp.every(x=>alt(x).some(y=>typed.includes(y)));if(!good)ok=false;$(`[data-sri="${k}"]`,area).style.borderColor=good?'#3fbf6f':'#e0645c'});
      $$('[data-sr],[data-sri]',area).forEach(x=>x.disabled=true);
      const corr=want.length?want.map(k=>`${nm(k)}: <b>${hit[k].join(', ')}</b>`).join('<br>'):'<b>Geen serie</b>';
      return{ok,prompt:p,user:geen?'geen serie':sel.map(k=>`${nm(k)}: ${$(`[data-sri="${k}"]`,area).value||'–'}`).join(' · ')||'niets',correct:want.length?want.map(k=>`${nm(k)}: ${hit[k].join(', ')}`).join(' · '):'geen serie',
