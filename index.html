@@ -372,7 +372,7 @@ function chipSVG(x,y,ch,count,extra=''){
  return `<g class="chip" ${extra}><circle cx="${x}" cy="${y+2}" r="14" fill="rgba(0,0,0,.45)"/><circle cx="${x}" cy="${y}" r="14" fill="${ch.c}" stroke="#fff" stroke-width="2.4" stroke-dasharray="4 3.4"/><circle cx="${x}" cy="${y}" r="9.5" fill="${ch.c}" stroke="rgba(0,0,0,.35)" stroke-width="1"/><text class="cc" x="${x}" y="${y+0.5}" dominant-baseline="central" text-anchor="middle" font-size="13" font-weight="700" fill="${ch.t}">${count}</text></g>`;
 }
 // tafelweergave: 'croupier' (croupier onderaan) of 'gast'; cilinder links/rechts op het scherm
-function tabOrient(){if(!/^#sim\b/.test(location.hash||''))return{a:1,d:1,v:'gast',c:'links'}; /* alleen de spelsimulatie draait */
+function tabOrient(){if(!/^#(sim|plaatsen)\b/.test(location.hash||''))return{a:1,d:1,v:'gast',c:'links'}; /* alleen de spelsimulatie draait */
  const v=S.settings.view||'croupier',c=S.settings.cyl||(v==='croupier'?'rechts':'links');
  const a=(c==='rechts')?-1:1,d=(v==='croupier')?-1:1;return{a,d,v,c}}
 // binnenste hand = de hand aan de kant van de cilinder, gezien vanaf de croupier
@@ -454,7 +454,7 @@ function nearestBet(svg,ev,list=BETS){
  return bd<=27?best:null;
 }
 function mountTable(el,o={}){
- el.innerHTML=`<div class="zoom"><button class="btn small" data-z="-1">− Uitzoomen</button><button class="btn small" data-z="1">+ Inzoomen</button>${/^#sim\b/.test(location.hash||'')?`<button class="btn small" data-or="view">↻ ${(S.settings.view||'croupier')==='croupier'?'Croupierzicht':'Gastzicht'}</button><button class="btn small" data-or="cyl">⇋ Cilinder ${tabOrient().c}</button>`:''}</div><div class="tabwrap">${tableSVG(o)}</div>`;
+ el.innerHTML=`<div class="zoom"><button class="btn small" data-z="-1">− Uitzoomen</button><button class="btn small" data-z="1">+ Inzoomen</button>${/^#(sim|plaatsen)\b/.test(location.hash||'')?`<button class="btn small" data-or="view">↻ ${(S.settings.view||'croupier')==='croupier'?'Croupierzicht':'Gastzicht'}</button><button class="btn small" data-or="cyl">⇋ Cilinder ${tabOrient().c}</button>`:''}</div><div class="tabwrap">${tableSVG(o)}</div>`;
  let z=S.settings._zoom||(window.innerWidth<700?900:760);
  const apply=()=>{const svg=$('svg',el);svg.style.minWidth=z+'px'};apply();
  $$('[data-z]',el).forEach(b=>b.onclick=()=>{z=Math.max(500,Math.min(1800,z+(+b.dataset.z)*150));S.settings._zoom=z;save();apply()});
