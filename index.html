@@ -1798,10 +1798,15 @@ PAGES.sim=el=>{const SES={good:0,bad:0,rounds:0,t0:Date.now()};const sesTxt=()=>
   // snelheid bij nog r rondes te gaan: w² = wd² + 2·dec·(r·2π)
   const omD=om0-dec*T,spdAt=r=>Math.sqrt(omD*omD+2*dec*r*2*Math.PI)/om0;
   {const z=$('#zone',ov);z.style.left=(spdAt(3)*100)+'%';z.style.width=((spdAt(5)-spdAt(3))*100)+'%'}
+  const wheelAt=t=>wA0+wom*t+0.03*t*t*(t<10?1:0);
+  // het winnende vak wordt vooraf gekozen; de kogel rolt daar vooruit naartoe
+  const winIdx=Math.floor(Math.random()*N),D=1.8;let b0=0,tgt=0;
+  const pocketA=(i,t)=>((i+0.5)/N)*2*Math.PI+wheelAt(t);
   const frame=ts=>{if(stopped||!document.body.contains(ov))return;if(t0===null)t0=ts;const t=(ts-t0)/1000;
-   wheelA=wA0+wom*t+0.03*t*t*(t<10?1:0);rot.setAttribute('transform',`rotate(${wheelA*180/Math.PI} ${cx} ${cy})`);
+   wheelA=wheelAt(t);rot.setAttribute('transform',`rotate(${wheelA*180/Math.PI} ${cx} ${cy})`);
    let a,r;if(t<T){a=ballAng(t);r=140;$('#spd',ov).style.width=((om0-dec*t)/om0*100)+'%';$('#laps',ov).textContent='Ronde '+(Math.floor(a/(2*Math.PI))+1)}
-   else{$('#spd',ov).style.width='0%';if(dropT===null){dropT=t;const rel=total-Math.PI/2-wheelA;const r2=((rel+Math.PI/2)%(2*Math.PI)+2*Math.PI)%(2*Math.PI);dropIdx=Math.floor(r2/(2*Math.PI)*N)%N;dropRel=((dropIdx+0.5)/N)*2*Math.PI-Math.PI/2;dropRel+=Math.round((rel-dropRel)/(2*Math.PI))*2*Math.PI}const k=Math.min(1,(t-dropT)/1.4);a=(dropRel+wheelA)+Math.PI/2+(1-k)*0.9;r=140-28*k;
+   else{$('#spd',ov).style.width='0%';if(dropT===null){dropT=t;dropIdx=winIdx;b0=total;const pE=pocketA(winIdx,dropT+D);tgt=pE;while(tgt-b0<1.0)tgt+=2*Math.PI;while(tgt-b0>1.0+2*Math.PI)tgt-=2*Math.PI}
+    const k=Math.min(1,(t-dropT)/D);a=k<1?b0+(tgt-b0)*(1-(1-k)*(1-k)):pocketA(winIdx,t);r=140-28*Math.min(1,k*1.3);
     if(k>=1&&!landed){landed=true;finish();ball.setAttribute('stroke','#ffd84a');ball.setAttribute('stroke-width','4');ball.setAttribute('class','landball')}}
    ball.setAttribute('cx',cx+r*Math.cos(a-Math.PI/2));ball.setAttribute('cy',cy+r*Math.sin(a-Math.PI/2));requestAnimationFrame(frame)};
   requestAnimationFrame(frame);
