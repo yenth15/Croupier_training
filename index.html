@@ -1025,7 +1025,9 @@ M({id:'picture',title:'Picture bets',ch:'3.6',
 
 // ---- Centrale theorie
 M({id:'theorie',title:'Theorie',ch:'',
- gen(){const keys=Object.keys(THEORY_Q);const w={sit7:3,rnv4:3,hand12:3,vs5:3,vsmelding:2};const pool=[];keys.forEach(k=>{for(let i=0;i<(w[k]||1);i++)pool.push(k)});return THEORY_Q[pick(pool)].gen()},
+ gen(){// trekzak: elke vraag komt één keer langs voordat er een vraag terugkomt
+  const keys=Object.keys(THEORY_Q);if(!window.__thBag||!window.__thBag.length){const w={sit7:2,rnv4:2,hand12:2,vs5:2};const pool=[];keys.forEach(k=>{for(let i=0;i<(w[k]||1);i++)pool.push(k)});window.__thBag=shuffle(pool)}
+  return THEORY_Q[window.__thBag.pop()].gen()},
  build(s,area){const Q=THEORY_Q[s.q],p=Q.q(s);
   area.innerHTML=`<p class="lead">Hoofdstuk ${Q.ch}</p><p class="q">${esc(p)}</p>`+inputsHTML(Q.labels||Array(Q.fields).fill(''),{num:Q.fields>1&&!Q.labels,ph:Q.fields>1?'':'Typ je antwoord'}).replace(/<label><\/label>/g,'');
   return{focus:()=>$('input',area).focus(),check:()=>{const a=vals(area),r=theoryGrade(s,a);
@@ -1303,7 +1305,9 @@ function runPractice(el,src){
   const due=sess.queue.findIndex(x=>x.due<=sess.q&&keyOf(x.item)!==sess.lastKey);
   if(due>=0&&!sess.lastRetry){sess.lastRetry=true;return sess.queue.splice(due,1)[0].item}
   sess.lastRetry=false;
-  let it;for(let t=0;t<40;t++){it=single?{mod:single.id,spec:single.gen(st)}:src.next();if(keyOf(it)!==sess.lastKey)break}
+  const kind=x=>x.mod+'|'+(x.spec&&x.spec.q!==undefined?x.spec.q:JSON.stringify(x.spec));sess.recent=sess.recent||[];
+  let it;for(let t=0;t<40;t++){it=single?{mod:single.id,spec:single.gen(st)}:src.next();if(keyOf(it)!==sess.lastKey&&(t>25||!sess.recent.includes(kind(it))))break}
+  sess.recent.push(kind(it));if(sess.recent.length>10)sess.recent.shift();
   return it;
  }
  function show(it,isRetry){
