@@ -1191,8 +1191,8 @@ function bpSVG(o={}){const L='#efe3d3',BG='#5a1a29';
  s+=`<path d="M${BPX0} ${BPY[1]} L28 ${BPY[1]-6} M${BPX0} ${BPY[2]} L28 ${BPY[2]+6} M${BPX1} ${BPY[1]} L${BPX1+92} ${BPY[1]-6} M${BPX1} ${BPY[2]} L${BPX1+92} ${BPY[2]+6}" stroke="${L}" stroke-width="2"/>`;
  // middenband met secties
  s+=`<rect x="${BPX0}" y="${BPY[1]}" width="${BPX1-BPX0}" height="${BPY[2]-BPY[1]}" fill="${BG}" stroke="${L}" stroke-width="2.5"/>`;
- const Z=BP.Z;[['SERIE 5/8',0],['ORPHELINS',1],['SERIE 0/2/3',2]].forEach(([t,k])=>{if(k)s+=`<line x1="${Z[k]}" y1="${BPY[1]}" x2="${Z[k]}" y2="${BPY[2]}" stroke="${L}" stroke-width="2"/>`;s+=`<text x="${(Z[k]+Z[k+1])/2}" y="${(BPY[1]+BPY[2])/2+6}" text-anchor="middle" fill="${L}" font-family="system-ui" font-weight="700" font-size="17">${t}</text>`});
- s+=`<rect x="${Z[3]+6}" y="${BPY[1]+14}" width="${Z[4]-Z[3]-6}" height="${BPY[2]-BPY[1]-28}" rx="18" fill="${BG}" stroke="${L}" stroke-width="2"/><text x="${(Z[3]+Z[4])/2+3}" y="${(BPY[1]+BPY[2])/2+6}" text-anchor="middle" fill="${L}" font-family="system-ui" font-weight="700" font-size="16">0-SPEL</text>`;
+ const Z=BP.Z;[['SERIE 5/8',0],['ORPHELINS',1],['SERIE 0/2/3',2]].forEach(([t,k])=>{if(k)s+=`<line x1="${Z[k]}" y1="${BPY[1]}" x2="${Z[k]}" y2="${BPY[2]}" stroke="${L}" stroke-width="2"/>`;s+=`<text x="${(Z[k]+Z[k+1])/2}" y="${(BPY[1]+BPY[2])/2+24}" text-anchor="middle" fill="${L}" font-family="system-ui" font-weight="700" font-size="17">${t}</text>`});
+ s+=`<rect x="${Z[3]+6}" y="${BPY[1]+14}" width="${Z[4]-Z[3]-6}" height="${BPY[2]-BPY[1]-28}" rx="18" fill="${BG}" stroke="${L}" stroke-width="2"/><text x="${(Z[3]+Z[4])/2+3}" y="${(BPY[1]+BPY[2])/2+20}" text-anchor="middle" fill="${L}" font-family="system-ui" font-weight="700" font-size="16">0-SPEL</text>`;
  // nummers: zwart (en 0/00) = witte cijfers in wit kader, rood = rode cijfers
  BPC.forEach(c=>{const [cx,cy]=c.cap?CAPPOS[c.cap]:[c.x+c.w/2,c.y+c.h/2];c.cx=cx;c.cy=cy;
   if((o.hl||[]).includes(c.n))s+=`<circle cx="${cx}" cy="${cy}" r="24" fill="none" stroke="#3fbf6f" stroke-width="4" stroke-dasharray="6 4"/>`;
@@ -1511,7 +1511,7 @@ PAGES.sim=el=>{const SES={good:0,bad:0,rounds:0,t0:Date.now()};const sesTxt=()=>
   const stars=pct===100?'⭐⭐⭐':pct>=90?'⭐⭐':pct>=75?'⭐':'';let best=null;try{const k='croupierSimBest';const o=JSON.parse(localStorage.getItem(k)||'null');if(pct===100&&(!o||secs<o))localStorage.setItem(k,JSON.stringify(secs));best=JSON.parse(localStorage.getItem(k)||'null')}catch(e){}
   setTimeout(logIt,0);
   return `<div class="endcard"><div class="ec-t">Ronde klaar ${stars}</div><div class="ec-n">${Math.floor(secs/60)}:${String(secs%60).padStart(2,'0')}</div><div>${g} goed · ${f} fout · ${pct}%${best?` · snelste foutloze ronde ${Math.floor(best/60)}:${String(best%60).padStart(2,'0')}`:''}</div>${f?'<div style="font-size:13px;color:var(--mut);margin-top:4px">Je fouten staan hieronder in het logboek.</div>':''}<div class="btns" style="justify-content:center;margin-top:8px"><button class="btn primary" id="simNext">Nieuwe ronde</button></div></div>`};
- const drawBP=()=>{const Z=BP.Z;$('.bpw',el).innerHTML=`<div class="tabwrap">${bpSVG({}).replace('</svg>',R.sers.map(x=>{const zone=SIM_SERIES[x].zone;return chipSVG((Z[zone]+Z[zone+1])/2,(BPY[1]+BPY[2])/2-30,CHIPC[R.guests[3].c],SIM_SERIES[x].cost)}).join('')+burChipsSVG()+'</svg>')}</div>`;$('.bpw svg',el).style.minWidth=innerWidth<700?'0':'640px';};
+ const drawBP=()=>{const Z=BP.Z;$('.bpw',el).innerHTML=`<div class="tabwrap">${bpSVG({}).replace('</svg>',R.sers.map(x=>{const zone=SIM_SERIES[x].zone;return chipSVG((Z[zone]+Z[zone+1])/2,(BPY[1]+BPY[2])/2-10,CHIPC[R.guests[3].c],SIM_SERIES[x].cost)}).join('')+burChipsSVG()+'</svg>')}</div>`;$('.bpw svg',el).style.minWidth=innerWidth<700?'0':'640px';};
  // alle markeringen (ringen, omcirkelingen) weg bij een nieuwe stap
  // Handen wassen: de knop moet in de juiste stap (vóór de volgende handeling) zijn ingeklikt
  let paidOut=false,pend=null;
