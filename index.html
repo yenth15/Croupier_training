@@ -2045,6 +2045,15 @@ function refTheory(el){el.innerHTML=`<div class="card"><h2 style="margin-top:0">
  <div class="card"><h2 style="margin-top:0">Waardechips wisselen</h2><p>Een gast vraagt of hij een waardechip mag wisselen voor kleurenchips (meestal à 5).</p><ol class="clean">${WISSEL3.map(x=>`<li>${esc(x.t)}</li>`).join('')}</ol>
  <p>Voorbeeld: de gast geeft een waardechip van 100 en zegt "à 5".<br>Jij zegt: <b>'100 te wisselen.'</b> Je pakt <b>20 kleurenchips</b>, wijst ze aan en zegt: <b>'20 à 5 = 100 voor 100.'</b></p></div>
  <div class="card"><h2 style="margin-top:0">Eerste draai van de dag</h2><p>Bij de eerste draai van de dag benoem je het <b>tafelnummer</b> en de <b>minimale inzet</b>.</p></div>
+ <div class="card"><h2 style="margin-top:0">10.1 Buren</h2><p>Een nummer met de buren is het nummer zelf met <b>twee nummers links en twee nummers rechts</b> ervan. Alleen complete burenannonces gaan op de burenprint:</p>
+  <ul class="clean"><li>3 stukken: nummer met 1 buur (1-1)</li><li>5 stukken: nummer met 2 buren (2-2)</li><li>7 stukken: nummer met 3 buren (3-3)</li><li>9 stukken: nummer met 4 buren (4-4)</li></ul>
+  <p>"13 drie, drie" betekent 13 met 3 buren. Veelvouden mogen ook, bijv. 10 stukken = 8 met de buren <b>dubbel</b>. Bij "16 buren, 16 dubbel" komt het extra stuk op 16 in het <b>tableau</b>. Frans: <b>voisins</b>, Duits: <b>Nachbarn</b>.</p></div>
+ <div class="card"><h2 style="margin-top:0">10.2 Burenprint</h2><p>Gasten zetten nooit zelf chips op de burenprint: ze geven hun annonce af aan de croupier. Geaccepteerd worden:</p>
+  <ul class="clean"><li>nummer met 1, 2, 3 of 4 buren</li><li>grote serie / kleine serie / orphelins / 0-spel</li><li>paroli op series</li></ul></div>
+ <div class="card"><h2 style="margin-top:0">10.3 Controle en plaatsen van de annonce</h2><p>Een serie- en/of burenannonce moet worden <b>bewezen</b>. Buren (5 nummers) gaan <b>in een stapel</b> op het nummer van de burenprint; 1, 3 en 4 buren worden <b>volledig uitgezet</b>.</p></div>
+ <div class="card"><h2 style="margin-top:0">10.4 Burenprint afhandelen</h2><ul class="clean"><li>Eerst handen wassen.</li><li>Geen winnende inzetten op de burenprint: annonceer <b>"Niets van de burenprint"</b>.</li>
+  <li>Winnende stukken uit de buren neem je met de <b>buitenste hand</b> uit de burenprint; na bewijs gaan ze <b>direct op het winnende nummer in het tableau</b>.</li><li>Eerst de buren, daarna de series.</li></ul></div>
+ <div class="card"><h2 style="margin-top:0">10.6 Discussie &amp; 10.7 Aflossing</h2><p>Ga nooit in discussie met een gast: verwijs hem naar de <b>toezichthouder (TZH)</b>. Bij aflossing annonceert de vertrekkende croupier <b>"Andere dealer"</b>.</p></div>
  <div class="card"><h2 style="margin-top:0">Binnenhand</h2><ul class="clean">${BINNEN.map(x=>`<li>${esc(x.t)}</li>`).join('')}</ul></div>
  <div class="card"><h2 style="margin-top:0">Buitenhand</h2><ul class="clean">${BUITEN.map(x=>`<li>${esc(x.t)}</li>`).join('')}</ul></div>
  <div class="card"><h2 style="margin-top:0">5.2 Stukje gevallen</h2><p>Wanneer een chip op de grond valt, roep je: <b>'Stukje gevallen.'</b></p></div>
@@ -2057,7 +2066,7 @@ function refHanden(el){el.innerHTML=`<div class="card"><h2 style="margin-top:0">
  <p class="note warnbox">Deze lijst is mogelijk nog niet volledig. Hoe je de hand bepaalt bij een linker- of rechtertafel is nog <b>niet bevestigd</b> en komt niet voor in oefeningen of proeftoetsen.</p>
  <table class="ref"><tr><th>Onderwerp</th><th>Status</th></tr><tr><td>Handelingen met de binnenhand</td><td class="tagok">4 handelingen bevestigd</td></tr><tr><td>Handelingen met de buitenhand</td><td class="tagok">5 handelingen bevestigd (mogelijk nog niet volledig)</td></tr><tr><td>Bepalen binnen-/buitenhand bij linker- en rechtertafel</td><td class="tagwarn">nog niet bevestigd</td></tr></table></div>`}
 const HAND_SIDES={confirmed:false,binnenhand:[],buitenhand:[],bepaling:{links:null,rechts:null}};
-PAGES.theorie=practicePage('theorie','Open vragen over regels, procedures en officiële meldingen (1.2, 3.1, 3.2, 5.2, 5.3, 6.1, 6.2).',[['naslag','Theorie lezen',refTheory],['handen','Binnenhand & buitenhand',refHanden]]);
+PAGES.theorie=practicePage('theorie','Open vragen over regels, procedures en officiële meldingen (1.2, 3.1, 3.2, 5.2, 5.3, 6.1, 6.2, 10 buren en burenprint).',[['naslag','Theorie lezen',refTheory],['handen','Binnenhand & buitenhand',refHanden]]);
 
 // Mijn fouten
 PAGES.fouten=(el,sub)=>{ENTER=null;
